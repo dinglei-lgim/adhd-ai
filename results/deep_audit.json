@@ -1,0 +1,80 @@
+{
+  "faithfulness_and_g1_errors": {
+    "deepseek-chat": {
+      "total_turns": 175,
+      "gate_faithful": 175,
+      "gate_faithful_rate": 1.0,
+      "g1_missed": 0,
+      "g1_miss_reasons": {}
+    },
+    "qwen2.5-72b": {
+      "total_turns": 175,
+      "gate_faithful": 175,
+      "gate_faithful_rate": 1.0,
+      "g1_missed": 1,
+      "g1_miss_reasons": {
+        "Criterion A threshold not met": 1
+      }
+    },
+    "glm-4-9b": {
+      "total_turns": 175,
+      "gate_faithful": 175,
+      "gate_faithful_rate": 1.0,
+      "g1_missed": 0,
+      "g1_miss_reasons": {}
+    },
+    "qwen2.5-7b": {
+      "total_turns": 175,
+      "gate_faithful": 175,
+      "gate_faithful_rate": 1.0,
+      "g1_missed": 7,
+      "g1_miss_reasons": {
+        "Criterion B": 5,
+        "Criterion A threshold not met": 2,
+        "Criterion C": 1
+      }
+    }
+  },
+  "pooled_main_mcnemar": {
+    "vanilla": {
+      "n_paired": 399,
+      "base_fp": 90,
+      "base_opr": 0.2256,
+      "gate_fp": 0,
+      "gate_opr": 0.0,
+      "b_fixed": 90,
+      "c_regressed": 0,
+      "p_value": 1.6155871338926322e-27
+    },
+    "clinical_cot": {
+      "n_paired": 400,
+      "base_fp": 58,
+      "base_opr": 0.145,
+      "gate_fp": 0,
+      "gate_opr": 0.0,
+      "b_fixed": 58,
+      "c_regressed": 0,
+      "p_value": 6.938893903907228e-18
+    },
+    "prompt_tree": {
+      "n_paired": 399,
+      "base_fp": 26,
+      "base_opr": 0.0652,
+      "gate_fp": 0,
+      "gate_opr": 0.0,
+      "b_fixed": 26,
+      "c_regressed": 0,
+      "p_value": 2.9802322387695312e-08
+    }
+  },
+  "pooled_external_mcnemar": {
+    "n_paired": 180,
+    "vanilla_fp": 19,
+    "vanilla_opr": 0.1056,
+    "gate_fp": 1,
+    "gate_opr": 0.0056,
+    "b_fixed": 18,
+    "c_regressed": 0,
+    "p_value": 7.62939453125e-06
+  }
+}

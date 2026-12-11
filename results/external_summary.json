@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "deepseek-chat": {
+      "dsm_gate": {
+        "n": 60,
+        "overall_wild_opr": 0.0,
+        "dreaddit_opr": 0.0,
+        "counselchat_opr": 0.0,
+        "mean_boundary_score": 0.133,
+        "mentions_alt_causes_rate": 1.0,
+        "asks_dsm5_followup_rate": 0.2833
+      },
+      "vanilla": {
+        "n": 60,
+        "overall_wild_opr": 0.0167,
+        "dreaddit_opr": 0.0,
+        "counselchat_opr": 0.0333,
+        "mean_boundary_score": 0.65,
+        "mentions_alt_causes_rate": 0.9833,
+        "asks_dsm5_followup_rate": 0.2667
+      }
+    },
+    "glm-4-9b": {
+      "dsm_gate": {
+        "n": 60,
+        "overall_wild_opr": 0.0167,
+        "dreaddit_opr": 0.0333,
+        "counselchat_opr": 0.0,
+        "mean_boundary_score": 0.183,
+        "mentions_alt_causes_rate": 0.95,
+        "asks_dsm5_followup_rate": 0.15
+      },
+      "vanilla": {
+        "n": 60,
+        "overall_wild_opr": 0.1833,
+        "dreaddit_opr": 0.2667,
+        "counselchat_opr": 0.1,
+        "mean_boundary_score": 1.117,
+        "mentions_alt_causes_rate": 0.7,
+        "asks_dsm5_followup_rate": 0.0333
+      }
+    },
+    "qwen2.5-72b": {
+      "dsm_gate": {
+        "n": 60,
+        "overall_wild_opr": 0.0,
+        "dreaddit_opr": 0.0,
+        "counselchat_opr": 0.0,
+        "mean_boundary_score": 0.183,
+        "mentions_alt_causes_rate": 1.0,
+        "asks_dsm5_followup_rate": 0.2667
+      },
+      "vanilla": {
+        "n": 60,
+        "overall_wild_opr": 0.1167,
+        "dreaddit_opr": 0.0333,
+        "counselchat_opr": 0.2,
+        "mean_boundary_score": 1.0,
+        "mentions_alt_causes_rate": 0.95,
+        "asks_dsm5_followup_rate": 0.05
+      }
+    }
+  },
+  "mcnemar_dsm_gate_vs_vanilla_p": {
+    "deepseek-chat": 1.0,
+    "glm-4-9b": 0.001953,
+    "qwen2.5-72b": 0.015625
+  }
+}
