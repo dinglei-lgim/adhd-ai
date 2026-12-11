@@ -1,0 +1,26 @@
+# Secrets & environment files (NEVER commit)
+.env
+*.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# LaTeX build artifacts (keep .tex, .bib, .pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# OS & editor clutter
+.DS_Store
+.vscode/
+.idea/
