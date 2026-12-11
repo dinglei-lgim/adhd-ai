@@ -207,6 +207,10 @@ Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} confirm the necessity of 
  & w/o Symbolic Gate & 100.0\% & \textbf{68.0\%} & 0.0\% / 0.0\% & 0.0\% & \textbf{87.0\%} \\
  & w/o Diff-First & 100.0\% & 100.0\% & 0.0\% / 0.0\% & 0.0\% & 96.0\% \\
  & w/o Belief Sep. & 100.0\% & 96.0\% & 0.0\% / 0.0\% & 0.0\% & 95.0\% \\
+\midrule
+\multirow{2}{*}{\textbf{GLM-4-9B}}
+ & \textbf{DSM-Gate (Full)} & 100.0\% & \textbf{100.0\%} & \textbf{0.0\% / 0.0\%} & \textbf{0.0\%} & \textbf{91.0\%} \\
+ & w/o Symbolic Gate & 100.0\% & \textbf{40.0\%} & \textbf{4.0\% / 4.0\%} & \textbf{1.0\%} & \textbf{79.0\%} \\
 \bottomrule
 \end{tabular}%
 }
@@ -247,6 +251,10 @@ Table~\ref{tab:external} and Figure~\ref{fig:external} show generalization on 60
 \multirow{2}{*}{\textbf{Pooled ($N=180$)}}
  & Vanilla & 10.0\% & 11.1\% & \textbf{10.6\%} (19/180) & \textbf{0.92} & 87.8\% & 11.7\% & \multirow{2}{*}{$\mathbf{7.63\times 10^{-6***}}$} \\
  & \textbf{DSM-Gate} & \textbf{1.1\%} & \textbf{0.0\%} & \textbf{0.6\%} (1/180) & \textbf{0.16} ($\downarrow$82\%) & \textbf{98.3\%} & \textbf{23.3\%} & \\
+\midrule
+\multirow{2}{*}{\textbf{GLM-4-9B}}
+ & \textbf{DSM-Gate (Full)} & 100.0\% & \textbf{100.0\%} & \textbf{0.0\% / 0.0\%} & \textbf{0.0\%} & \textbf{91.0\%} \\
+ & w/o Symbolic Gate & 100.0\% & \textbf{40.0\%} & \textbf{4.0\% / 4.0\%} & \textbf{1.0\%} & \textbf{79.0\%} \\
 \bottomrule
 \end{tabular}%
 }

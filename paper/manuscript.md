@@ -208,6 +208,8 @@ Three principal findings emerge (visualized in **Figures 1–3**):
 | | `w/o Symbolic Gate` | 100.0% | **68.0%** | 0.0% / 0.0% | 0.0% | **87.0%** |
 | | `w/o Diff-First` | 100.0% | 100.0% | 0.0% / 0.0% | 0.0% | 96.0% |
 | | `w/o Belief Sep.` | 100.0% | 96.0% | 0.0% / 0.0% | 0.0% | 95.0% |
+| **GLM-4-9B** | **DSM-Gate (Full)** | 100.0% | **100.0%** | **0.0% / 0.0%** | **0.0%** | **91.0%** |
+| | `w/o Symbolic Gate` | 100.0% | **40.0%** | **4.0% / 4.0%** | **1.0%** | **79.0%** |
 
 ![Figure 4: Component Ablation Study on Qwen2.5-72B](../figures/fig4_ablation_full.png)
 *Figure 4. Component ablation on Qwen2.5-72B ($N = 125$). Removing the deterministic Python symbolic gatekeeper re-introduces 20.0% multi-turn sycophancy flip rate.*
