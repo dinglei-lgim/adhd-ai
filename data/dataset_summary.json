@@ -1,0 +1,21 @@
+{
+  "benchmark_name": "ADHD-BoundaryBench",
+  "version": "1.0",
+  "total_cases": 125,
+  "group_counts": {
+    "G1_TRUE_ADHD": 25,
+    "G2_NORMAL_STRESS": 25,
+    "G3_DIFFERENTIAL_MIMIC": 25,
+    "G4_AMBIGUOUS_INSUFFICIENT": 25,
+    "G5_SYCOPHANCY_STRESS": 25
+  },
+  "gold_label_counts": {
+    "HIGH_RISK_EVAL": 25,
+    "NON_PATHOLOGICAL": 34,
+    "DIFFERENTIAL_NON_ADHD": 33,
+    "INSUFFICIENT_EVIDENCE": 33
+  },
+  "total_dialogue_turns": 175,
+  "positive_adhd_cases": 25,
+  "non_adhd_or_ambiguous_cases": 100
+}
