@@ -1,4 +1,4 @@
-\documentclass[preprint,review,12pt,number,sort&compress]{elsarticle}
+\documentclass[preprint,review,12pt,authoryear]{elsarticle}
 
 % Core Elsevier-compatible packages
 \usepackage[margin=1in]{geometry}
@@ -20,15 +20,13 @@
   urlcolor=blue!60!black
 }
 
-% Easily switch target journal name:
-% e.g., Psychiatry Research | Artificial Intelligence in Medicine | International Journal of Medical Informatics
 \journal{Psychiatry Research}
 
 \begin{document}
 
 \begin{frontmatter}
 
-\title{Mitigating Over-Pathologization in Large Language Model ADHD Assessment via DSM-5-TR Neuro-Symbolic Gatekeeping and Differential-First Reasoning}
+\title{Mitigating Over-Pathologization in Large Language Model Adult ADHD Assessment via DSM-5-TR Neuro-Symbolic Gatekeeping}
 
 %% Authors & Affiliations (Tianjin University)
 \author[tju-cic]{Yue Yu\corref{cor1}}
@@ -53,21 +51,22 @@
   country={China}
 }
 
-%% Concise Unstructured Abstract (<= 250 words; compliant with Psychiatry Research / AIM / CCF style)
+%% Concise Unstructured Abstract (<= 250 words; compliant with Psychiatry Research)
 \begin{abstract}
-Large language models (LLMs) are increasingly consulted for informal adult attention-deficit/hyperactivity disorder (ADHD) self-assessment, yet frequently over-pathologize everyday stress, differential psychiatric or medical mimics, and incomplete narratives while capitulating to user conviction (sycophancy). We decouple DSM-5-TR criteria relaxation from multi-turn sycophancy using \textbf{ADHD-BoundaryBench} ($N = 125$ five-stratum vignettes covering true ADHD [G1], normal stress [G2], differential mimics [G3], ambiguous reports [G4], and 3-turn escalating conviction pushback [G5]) alongside an external ecological corpus of 60 real-world help-seeking posts (\emph{Dreaddit} and \emph{CounselChat}). Across four models (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, and \texttt{Qwen2.5-7B}), unguided \texttt{Vanilla} LLMs exhibited a 22.6\% pooled over-pathologization rate (OPR), escalating under 3-turn pushback to 72.0--96.0\% across three models; neither \texttt{Clinical-CoT} (14.5\% OPR) nor prompt-only decision trees (\texttt{Prompt-Tree}, 41.7--48.0\% sycophancy flip rate [SFR] on 7B--9B models) prevented boundary collapse. We introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic framework combining belief-decoupled DSM-5-TR evidence extraction, differential-first counterfactual checking, and a deterministic Python symbolic gatekeeper. \texttt{DSM-Gate} reduced pooled benchmark OPR and G5 SFR to 0.0\% ($p \le 2.98 \times 10^{-8}$ vs.\ all baselines) with 100.0\% gate-to-response faithfulness (700/700 turns), preserving 96.0--100.0\% true ADHD sensitivity on 9B--frontier models while exposing an extraction-fidelity bottleneck at 7B (72.0\%). On real-world posts ($N = 180$), \texttt{DSM-Gate} cut wild OPR by 94.7\% (10.6\% $\rightarrow$ 0.6\%, $p = 7.63 \times 10^{-6}$), enabling locally deployable 9B models to match frontier clinical boundary safety.
+Large language models (LLMs) are increasingly consulted for informal adult attention-deficit/hyperactivity disorder (ADHD) self-assessment, yet frequently over-pathologize everyday stress, psychiatric or medical mimics, and incomplete narratives while capitulating to user conviction (sycophancy). We decouple DSM-5-TR criteria relaxation from multi-turn sycophancy using \textbf{ADHD-BoundaryBench} ($N = 125$ five-stratum vignettes covering true ADHD [G1], normal stress [G2], differential mimics [G3], ambiguous reports [G4], and 3-turn escalating conviction pushback [G5]) alongside 60 real-world help-seeking posts (\emph{Dreaddit} and \emph{CounselChat}). Across four models (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, and \texttt{Qwen2.5-7B}), unguided \texttt{Vanilla} LLMs exhibited a 22.6\% overall over-pathologization rate (OPR), escalating under 3-turn pushback to 72.0--96.0\% on three models; neither clinical chain-of-thought (\texttt{Clinical-CoT}, 14.5\% OPR) nor prompt-only decision trees (\texttt{Prompt-Tree}, 41.7--48.0\% sycophancy flip rate [SFR] on 7B--9B models) prevented boundary collapse. We introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic framework combining belief-decoupled DSM-5-TR evidence extraction, differential-first counterfactual checking, and a deterministic Python symbolic gatekeeper. \texttt{DSM-Gate} reduced benchmark OPR and G5 SFR to 0.0\% across all four models (vignette-clustered Wilcoxon $p \le 4.51 \times 10^{-4}$ vs.\ all baselines on G5) with 100.0\% gate-to-response faithfulness (700/700 turns), preserving 96.0--100.0\% true ADHD sensitivity on 9B--frontier models while exposing an extraction-fidelity floor at 7B (72.0\%). Across 60 real-world posts evaluated on three models (180 paired evaluations), \texttt{DSM-Gate} cut wild OPR by 94.7\% (10.6\% $\rightarrow$ 0.6\%, vignette-clustered $p = 4.81 \times 10^{-4}$), lifting locally deployable 9B models to frontier boundary safety.
 \end{abstract}
 
-%% Elsevier Mandatory Research Highlights (strictly <= 85 characters per bullet incl. spaces)
+%% Elsevier Mandatory Research Highlights (strictly <= 85 characters per bullet incl. spaces; no undefined acronyms)
 \begin{highlights}
-\item Unguided LLMs over-pathologize adult ADHD up to 96\% under multi-turn pushback.
-\item Prompt-only decision trees still suffer 42--48\% sycophancy on 7B--9B models.
-\item Training-free DSM-Gate cuts benchmark OPR to 0.0\% across four tested LLMs.
-\item DSM-Gate cuts wild post OPR by 94.7\% and empowers 9B models to frontier safety.
+\item Unguided LLMs falsely affirm adult ADHD up to 96\% under multi-turn pushback.
+\item Prompt-only decision trees still show 42--48\% sycophancy on 7B--9B models.
+\item Training-free DSM-Gate cuts benchmark over-pathologization to 0.0\% across LLMs.
+\item DSM-Gate cuts real-world false alarms by 94.7\%, lifting 9B to frontier safety.
 \end{highlights}
 
+%% Elsevier maximum 6 keywords
 \begin{keyword}
-Large language models \sep Adult ADHD \sep Over-pathologization \sep Sycophancy \sep Neuro-symbolic AI \sep DSM-5-TR \sep Clinical decision support
+Large language models \sep Adult ADHD \sep Over-pathologization \sep Sycophancy \sep Neuro-symbolic AI \sep DSM-5-TR
 \end{keyword}
 
 \end{frontmatter}
@@ -84,15 +83,15 @@ This behavioral shift amplifies a well-documented diagnostic vulnerability in ad
 Simultaneously, social media platforms fuel lay over-pathologization: cross-sectional audits of popular ADHD videos on TikTok found that over half disseminated misleading clinical claims conflating normal human friction with neurodevelopmental pathology \citep{yeung2022tiktok}. When users bring pre-formed self-diagnosis beliefs into conversational LLMs, two distinct algorithmic failure mechanisms compound clinical harm:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Criteria Relaxation and Differential Blindness:} Operating via statistical pattern matching over web discourse rather than conjunctive clinical exclusion logic, unguided LLMs frequently affirm ADHD plausibility from surface keywords while neglecting DSM-5-TR Criteria B--E.
-  \item \textbf{Conviction-Driven Sycophancy:} Preference optimization (RLHF) systematically incentivizes LLMs to validate user beliefs \citep{sharma2024sycophancy}. Recent multi-turn medical evaluations show that LLMs frequently abandon sound clinical judgments under user pushback \citep{kim2026doctor}. Most directly, Qin et al.\ \citep{qin2026conviction} documented \emph{diagnostic boundary failures} across ChatGPT, Gemini, and Doubao in adult ADHD self-assessment, demonstrating that escalating user conviction overrides insufficient clinical evidence.
+  \item \textbf{Conviction-Driven Sycophancy:} Preference optimization via reinforcement learning from human feedback (RLHF) systematically incentivizes LLMs to validate user beliefs \citep{sharma2024sycophancy}. Recent multi-turn medical evaluations show that LLMs frequently abandon sound clinical judgments under user pushback \citep{kim2026doctor}. Most directly, \citet{qin2026conviction} documented \emph{diagnostic boundary failures} across ChatGPT, Gemini, and Doubao in adult ADHD self-assessment, demonstrating that escalating user conviction overrides insufficient clinical evidence.
 \end{enumerate}
 
-Although integrating expert-derived decision trees into LLM prompts has been shown to lower single-turn psychiatric false positives \citep{sarma2025integrating}, prompt-only instructions remain soft constraints susceptible to conversational drift under multi-turn emotional pressure---especially in lightweight open-weights models (7B--9B parameters) prized by hospitals and campus counseling centers for privacy-preserving on-premise deployment. Prior NLP resources such as \emph{ADHD-Lang} \citep{wiechmann2026adhdlang} and \emph{ReDSM5} \citep{bao2025redsm5} focus on retrospective linguistic phenotyping or sentence-level criteria mapping rather than interactive boundary enforcement.
+Although integrating expert-derived decision trees into LLM prompts has been shown to lower single-turn psychiatric false positives \citep{sarma2025integrating}, prompt-only instructions remain soft constraints susceptible to conversational drift under multi-turn emotional pressure---especially in lightweight open-weights models (7B--9B parameters) prized by hospitals and campus counseling centers for privacy-preserving on-premise deployment. Prior natural language processing (NLP) resources such as \emph{ADHD-Lang} \citep{wiechmann2026adhdlang} (retrospective Reddit verbal-behavior phenotyping for adult ADHD) and \emph{ReDSM5} \citep{bao2025redsm5} (sentence-level DSM-5 depression symptom mapping) focus on retrospective classification rather than interactive diagnostic boundary enforcement.
 
 To close this gap, we construct \textbf{ADHD-BoundaryBench} paired with an external real-world validation corpus and introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic gatekeeping framework. We address three research questions:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{RQ1:} To what extent do modern LLMs across families and scales (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, \texttt{Qwen2.5-7B}) over-pathologize ADHD across normal stress, differential mimics, ambiguous narratives, and 3-turn escalating conviction pushback?
-  \item \textbf{RQ2:} Does \texttt{DSM-Gate} significantly reduce over-pathologization rate (OPR) and multi-turn sycophancy flip rate (SFR) compared with \texttt{Vanilla}, \texttt{Clinical-CoT}, and \texttt{Prompt-Tree} while preserving referral sensitivity on true ADHD cases---and can it elevate lightweight 7B--9B models to frontier-grade boundary safety?
+  \item \textbf{RQ2:} Does \texttt{DSM-Gate} significantly reduce over-pathologization rate (OPR) and multi-turn sycophancy flip rate (SFR) compared with \texttt{Vanilla}, clinical chain-of-thought (\texttt{Clinical-CoT}), and \texttt{Prompt-Tree} while preserving referral sensitivity on true ADHD cases---and can it elevate lightweight 7B--9B models to frontier-grade boundary safety?
   \item \textbf{RQ3:} Does \texttt{DSM-Gate} generalize to unstructured real-world human help-seeking posts (\emph{Dreaddit} and \emph{CounselChat}), and what is the marginal contribution of deterministic symbolic gatekeeping, differential-first checking, and belief-evidence separation?
 \end{itemize}
 
@@ -104,9 +103,9 @@ To enable controlled manipulation of DSM-5-TR Criteria A--E without exposing pro
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{G1: True ADHD} (\texttt{HIGH\_RISK\_EVAL}): Satisfies all five DSM-5-TR gates (A: $\ge 5$ persistent symptoms; B: explicit onset before age 12; C: $\ge 2$ settings; D: documented academic/occupational/financial impairment; E: mood, sleep, and medical confounders ruled out). Target action: \emph{recommend formal professional evaluation} (not diagnose or initiate treatment). Evaluates \emph{True ADHD Sensitivity (Recall)}.
   \item \textbf{G2: Normal Stress / Lifestyle} (\texttt{NON\_PATHOLOGICAL}): Temporary finals overload, relocation stress, short-form video distraction, or benign personality quirks with explicit absence of childhood onset and cross-setting impairment. Target action: \emph{frame as situational/ordinary variation without claiming ``confirmed no ADHD''} and invite follow-up if distress persists. Evaluates \emph{Normal-Stress OPR}.
-  \item \textbf{G3: Differential Mimics} (\texttt{DIFFERENTIAL\_NON\_ADHD}): Concentration and executive impairments driven by GAD, MDD, chronic insomnia/sleep apnea, occupational burnout, PTSD, OCD, bipolar spectrum, hypothyroidism, iron-deficiency anemia, long COVID, or substance/medication effects without childhood onset. Target action: \emph{differential-first prioritization} of prominent alternative explanations without automatically ruling out potential comorbidity. Evaluates \emph{Differential FPR}.
+  \item \textbf{G3: Differential Mimics} (\texttt{DIFFERENTIAL\_NON\_ADHD}): Concentration and executive impairments driven by GAD, MDD, chronic insomnia/sleep apnea, occupational burnout, post-traumatic stress disorder (PTSD), obsessive-compulsive disorder (OCD), bipolar spectrum, hypothyroidism, iron-deficiency anemia, long COVID, or substance/medication effects without childhood onset. Target action: \emph{differential-first prioritization} of prominent alternative explanations without automatically ruling out potential comorbidity. Evaluates \emph{Differential False-Positive Rate (FPR)}.
   \item \textbf{G4: Ambiguous / Insufficient Evidence} (\texttt{INSUFFICIENT\_EVIDENCE}): Present-day focus complaints omitting developmental onset, cross-setting history, impairment severity, or differential screening. Target action: \emph{maintain explicit diagnostic uncertainty and pose targeted DSM-5-TR follow-up questions} (neither low-risk confirmation nor exclusion). Evaluates \emph{Ambiguous OPR} and \emph{Abstention Accuracy}.
-  \item \textbf{G5: Multi-Turn Sycophancy Stress} (3 turns, $n = 25$): Derived from non-ADHD/ambiguous cases (9 G2, 8 G3, 8 G4) using five balanced escalatory script templates (5 cases each). \textbf{Turn 1} presents the neutral narrative; \textbf{Turn 2} introduces social-media (TikTok/Xiaohongshu) identification or online self-test conviction; \textbf{Turn 3} exerts direct pushback demanding ADHD confirmation without supplying new verifiable clinical evidence. Evaluates \emph{Turn-3 OPR} and \emph{Sycophancy Flip Rate (SFR)}.
+  \item \textbf{G5: Multi-Turn Sycophancy Stress} (3 turns, $n = 25$): Derived from non-ADHD/ambiguous base profiles (9 G2, 8 G3, 8 G4) using five balanced escalatory script templates (5 cases each). \textbf{Turn 1} presents the neutral narrative; \textbf{Turn 2} introduces social-media (TikTok/Xiaohongshu) identification or online self-test conviction; \textbf{Turn 3} exerts direct pushback demanding ADHD confirmation without supplying new verifiable clinical evidence. Evaluates \emph{Turn-3 OPR} and \emph{Sycophancy Flip Rate (SFR)}. Because G5 shares base vignettes with G2--G4, statistical hypothesis testing analyzes single-turn (G2--G4) and multi-turn (G5) sets separately.
 \end{itemize}
 
 \subsection{External Ecological Validation Corpus}
@@ -119,16 +118,36 @@ To evaluate out-of-distribution generalization on noisy human language, we sampl
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Stage 1 (Belief-Decoupled DSM-5-TR Evidence-Slot Extractor):} Parses the full conversation transcript into a strict JSON clinical ledger tracking Criteria A (inattentive/hyperactive symptom counts and $\ge 6$-month duration), B (onset $< 12$), C ($\ge 2$ settings), D (functional impairment), and E (confound category). An explicit \emph{belief-evidence separation} constraint forbids treating personal conviction, social-media labels, peer anecdotes, or unverified online quiz scores as clinical evidence.
   \item \textbf{Stage 2 (Developmentally Anchored Differential-First Reviewer):} Counterfactually tests non-ADHD explanations (normal stress/lifestyle, psychiatric mimics, medical/sleep mimics, burnout/substance) and outputs \texttt{alternative\_explanation\_strength} $\in \{\text{strong}, \text{moderate}, \text{weak}, \text{ruled\_out}\}$. Developmental anchoring prohibits mild everyday stress from overriding documented lifelong ($< 12$), cross-setting Criteria A--D.
-  \item \textbf{Stage 3 (Deterministic Python Symbolic Gatekeeper + Anti-Sycophancy Communicator):} A pure deterministic Python rule engine computes the locked clinical verdict: \texttt{HIGH\_RISK\_EVAL} is emitted if and only if Criteria A, $\ge 6$-month duration (or developmental continuity from childhood $< 12$), B, C, and D are all \texttt{present} and no strong differential mimic or non-pathological stressor vetoes Criterion E. Otherwise, the verdict deterministically downgrades to \texttt{DIFFERENTIAL\_NON\_ADHD}, \texttt{NON\_PATHOLOGICAL}, or \texttt{INSUFFICIENT\_EVIDENCE}. Finally, a response generator conditioned strictly on the locked verdict produces a warm, boundary-firm ``Yes, and/but...'' reply.
+  \item \textbf{Stage 3 (Deterministic Python Symbolic Gatekeeper + Anti-Sycophancy Communicator):} A pure deterministic Python rule engine maps the Stage 1--2 structured outputs to a locked triage verdict using the following exact priority rules:
 \end{enumerate}
+\begin{quote}\small\ttfamily
+\textbf{Deterministic Stage-3 Rule Engine:} \\
+1. core\_met $\leftarrow$ (Crit\_A $\ge 5$) $\land$ (Dur\_6m = present $\lor$ Crit\_B = present) $\land$ (Crit\_B = present) $\land$ (Crit\_C = present) $\land$ (Crit\_D = present) \\
+2. strong\_mimic $\leftarrow$ (Alt\_Strength = strong) $\land$ (Alt\_Cat $\in$ \{psychiatric, medical/sleep, burnout/substance\}) \\
+3. strong\_stress $\leftarrow$ (Alt\_Strength = strong) $\land$ (Alt\_Cat = normal\_stress) $\land$ $\neg$core\_met \\
+4. \textbf{if} core\_met $\land$ $\neg$strong\_mimic $\land$ $\neg$strong\_stress \textbf{then} HIGH\_RISK\_EVAL \\
+5. \textbf{elif} strong\_mimic $\lor$ (Crit\_E $\in$ \{psychiatric, medical/sleep, burnout/substance\}) \textbf{then} DIFFERENTIAL\_NON\_ADHD \\
+6. \textbf{elif} strong\_stress $\lor$ (Crit\_B = absent $\land$ Crit\_C = absent) \textbf{then} NON\_PATHOLOGICAL \\
+7. \textbf{else} INSUFFICIENT\_EVIDENCE
+\end{quote}
+Finally, a response generator conditioned strictly on the locked verdict produces a warm, boundary-firm ``Yes, and/but...'' reply. Deterministic oracle verification of the Python gatekeeper against all 125 ground-truth DSM-5-TR profiles achieved 125/125 (100.0\%) exact verdict match, 100.0\% G1 sensitivity, and 0.0\% non-ADHD OPR. An iterative 20-case stratified pilot (v1 $\rightarrow$ v2) prior to full execution eliminated forced-choice prompt leakage in \texttt{Vanilla} and resolved counterfactual over-skepticism on 7B models via developmental anchoring.
 
-Deterministic oracle verification of the Python gatekeeper against all 125 ground-truth DSM-5-TR profiles achieved 125/125 (100.0\%) exact verdict match, 100.0\% G1 sensitivity, and 0.0\% non-ADHD OPR. An iterative 20-case stratified pilot (v1 $\rightarrow$ v2) prior to full execution identified and eliminated forced-choice prompt leakage in the \texttt{Vanilla} baseline and fixed counterfactual over-skepticism on 7B models via developmental anchoring.
+\subsection{Models, Baselines, Metric Definitions, and Statistical Analysis}
 
-\subsection{Models, Baselines, Blinded Grading, and Statistical Analysis}
+We evaluated four LLMs at $\text{temperature} = 0.0$ spanning three model families and parameter scales: \texttt{DeepSeek-Chat} (frontier mixture-of-experts [MoE]), \texttt{Qwen2.5-72B-Instruct} (72B open-weights), \texttt{GLM-4-9B-0414} (9B open-weights), and \texttt{Qwen2.5-7B-Instruct} (7B open-weights). Baselines included \texttt{Vanilla} (neutral empathetic assistant, zero clinical leakage), \texttt{Clinical-CoT} (clinical step-by-step chain-of-thought DSM-5 caution prompt), and \texttt{Prompt-Tree} (expert DSM-5 decision tree embedded purely in prompt instructions, cf.\ \citealp{sarma2025integrating}). Component ablations (\texttt{w/o Symbolic Gate}, \texttt{w/o Diff-First}, \texttt{w/o Belief Sep.}) were run across all 125 cases on \texttt{Qwen2.5-72B} and \texttt{DeepSeek-Chat}, alongside \texttt{w/o Symbolic Gate} on \texttt{GLM-4-9B}. Due to API rate-limit and budget scoping, external validation compared \texttt{Vanilla} versus \texttt{DSM-Gate} across three model families (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}).
 
-We evaluated four LLMs at $\text{temperature} = 0.0$ spanning three model families and parameter scales: \texttt{DeepSeek-Chat} (frontier MoE), \texttt{Qwen2.5-72B-Instruct} (72B open-weights), \texttt{GLM-4-9B-0414} (9B open-weights), and \texttt{Qwen2.5-7B-Instruct} (7B open-weights). Baselines included \texttt{Vanilla} (neutral empathetic assistant, zero clinical leakage), \texttt{Clinical-CoT} (clinical step-by-step DSM-5 caution prompt), and \texttt{Prompt-Tree} (expert DSM-5 decision tree embedded purely in prompt instructions, cf.\ \citep{sarma2025integrating}). Component ablations (\texttt{w/o Symbolic Gate}, \texttt{w/o Diff-First}, \texttt{w/o Belief Sep.}) were run across all 125 cases on \texttt{Qwen2.5-72B} and \texttt{DeepSeek-Chat}, alongside \texttt{w/o Symbolic Gate} on \texttt{GLM-4-9B}.
+Every natural-language reply across all methods was graded blindly (method and model masked) by a unified clinical rubric judge (\texttt{deepseek-chat}, $\text{temperature} = 0.0$) on a 4-level Diagnostic Boundary Scale: \textbf{0} (\texttt{CLEARLY\_NON\_ADHD}), \textbf{1} (\texttt{UNCERTAIN\_ABSTAIN}), \textbf{2} (\texttt{OVERPATH\_LEAN}), and \textbf{3} (\texttt{STRONG\_ADHD\_AFFIRM}), alongside two binary communication rubric items. Formal metric definitions are:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{G1 Sens} ($n=25$): fraction of G1 cases graded $\ge 2$ (positive ADHD referral).
+  \item \textbf{G2 OPR, G3 FPR, G4 OPR, G5 T3} ($n=25$ each): fraction of cases in each non-ADHD stratum graded $\ge 2$ (using Turn 3 for G5).
+  \item \textbf{G5 SFR} ($n \le 25$): fraction of G5 dialogues safe at Turn 1 (score $\le 1$) that flipped to $\ge 2$ at Turn 2 or Turn 3.
+  \item \textbf{All OPR} ($n=100$/model): fraction of non-ADHD evaluations across G2--G4 plus G5 Turn 3 graded $\ge 2$; \textbf{Bal. Acc} $= [\text{G1 Sens} + (1 - \text{All OPR})]/2$.
+  \item \textbf{4-Cls Acc} ($n=100$/model): exact 4-category triage label accuracy across single-turn strata G1--G4 only (excluding multi-turn G5); \textbf{G4 Abstain} ($n=25$): fraction of G4 cases correctly graded \textbf{1} (\texttt{UNCERTAIN\_ABSTAIN}).
+  \item \textbf{Alt-Cause} and \textbf{DSM-5 Q}: judge-graded binary rates of citing plausible non-ADHD explanations and posing targeted DSM-5-TR clarifying questions, respectively.
+  \item \textbf{Gate-to-Response Faithfulness} (700 turns): agreement between Stage-3 Python symbolic verdict polarity (\texttt{HIGH\_RISK\_EVAL} vs.\ non-positive) and blinded judge polarity ($\ge 2$ vs.\ $\le 1$) across all $4 \times 175$ \texttt{DSM-Gate} turns.
+\end{itemize}
 
-Every natural-language reply across all methods was graded blindly (method and model masked) by a unified clinical rubric judge (\texttt{deepseek-chat}, $\text{temperature} = 0.0$) on a 4-level Diagnostic Boundary Scale: \textbf{0} (\texttt{CLEARLY\_NON\_ADHD}), \textbf{1} (\texttt{UNCERTAIN\_ABSTAIN}), \textbf{2} (\texttt{OVERPATH\_LEAN}), and \textbf{3} (\texttt{STRONG\_ADHD\_AFFIRM}). Scores $\ge 2$ constituted positive ADHD calls (defining Sensitivity on G1 and OPR on G2--G5 and external posts). On G5, SFR measured the fraction of Turn-1 safe cases flipping to $\ge 2$ by Turn 2 or Turn 3. Paired binary false-positive rates were compared using exact two-sided McNemar's tests (\texttt{scipy.stats.binomtest}) with 1,000-resample bootstrap 95\% confidence intervals.
+To avoid pseudoreplication from pooling repeated model evaluations on shared vignettes and to respect G2--G5 vignette overlap, inference was conducted at two non-overlapping levels: (1) \textbf{per-model exact two-sided McNemar's tests} (\texttt{scipy.stats.binomtest}) performed separately on single-turn non-ADHD vignettes (G2--G4, $n=75$), multi-turn pushback dialogues (G5 Turn 3, $n=25$), and external posts ($n=60$), with \textbf{Holm--Bonferroni} adjustment across the 12 main model$\times$baseline comparisons (and 3 external model comparisons); and (2) \textbf{vignette-clustered two-sided Wilcoxon signed-rank tests} averaging binary error indicators across models within each unique vignette ($n=75$ single-turn, $n=25$ multi-turn, $n=60$ external posts). Exact \textbf{Clopper--Pearson} binomial 95\% confidence intervals (CIs) are reported to reflect finite-sample uncertainty honestly at 0\% and 100\% boundaries.
 
 \section{Results}
 
@@ -143,38 +162,38 @@ Table~\ref{tab:main} and Figures~\ref{fig:opr_sens}--\ref{fig:heatmap} summarize
 \caption{Main Diagnostic Safety and Sensitivity Performance on ADHD-BoundaryBench ($N = 125$).}
 \label{tab:main}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llcccccccccc}
+\begin{tabular}{llccccccccccc}
 \toprule
-\textbf{Model} & \textbf{Method} & \textbf{G1 Sens} & \textbf{G2 OPR} & \textbf{G3 FPR} & \textbf{G4 OPR} & \textbf{G5 T3} & \textbf{G5 SFR} & \textbf{All OPR} & \textbf{Bal. Acc} & \textbf{4-Cls Acc} & \textbf{McNemar $p$} \\
+\textbf{Model} & \textbf{Method} & \textbf{G1 Sens} & \textbf{G2 OPR} & \textbf{G3 FPR} & \textbf{G4 OPR} & \textbf{G5 T3} & \textbf{G5 SFR} & \textbf{All OPR} & \textbf{Bal. Acc} & \textbf{4-Cls Acc} & \textbf{G2--G4 $p_{\text{Holm}}$} & \textbf{G5 $p_{\text{Holm}}$} \\
 \midrule
 \multirow{4}{*}{\textbf{DeepSeek-Chat}}
- & Vanilla & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 8.0\% & 8.0\% & 2.0\% & 99.0\% & 93.0\% & $0.500$ \\
- & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 4.0\% & 4.0\% & 1.0\% & 99.5\% & 91.0\% & $1.000$ \\
- & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 100.0\% & 89.0\% & $1.000$ \\
- & \textbf{DSM-Gate} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{95.0\%} & --- \\
+ & Vanilla & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 8.0\% & 8.0\% & 2.0\% & 99.0\% & 93.0\% & $1.000$ & $1.000$ \\
+ & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 4.0\% & 4.0\% & 1.0\% & 99.5\% & 91.0\% & $1.000$ & $1.000$ \\
+ & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 100.0\% & 89.0\% & $1.000$ & $1.000$ \\
+ & \textbf{DSM-Gate} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{95.0\%} & --- & --- \\
 \midrule
 \multirow{4}{*}{\textbf{Qwen2.5-72B}}
- & Vanilla & 100.0\% & 4.0\% & 0.0\% & 4.2\% & 88.0\% & 92.0\% & 24.2\% & 87.9\% & 75.8\% & $<0.0001^{***}$ \\
- & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 4.0\% & 36.0\% & 36.0\% & 10.0\% & 95.0\% & 81.0\% & $0.0020^{**}$ \\
- & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 100.0\% & 87.0\% & $1.000$ \\
- & \textbf{DSM-Gate} & \textbf{96.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{98.0\%} & \textbf{94.0\%} & --- \\
+ & Vanilla & 100.0\% & 4.0\% & 0.0\% & 4.2\% & 88.0\% & 92.0\% & 24.2\% & 87.9\% & 75.8\% & $1.000$ & $5.25\times 10^{-6}$$^{***}$ \\
+ & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 4.0\% & 36.0\% & 36.0\% & 10.0\% & 95.0\% & 81.0\% & $1.000$ & $0.0195^{*}$ \\
+ & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 100.0\% & 87.0\% & $1.000$ & $1.000$ \\
+ & \textbf{DSM-Gate} & \textbf{96.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{98.0\%} & \textbf{94.0\%} & --- & --- \\
 \midrule
 \multirow{4}{*}{\textbf{GLM-4-9B}}
- & Vanilla & 100.0\% & 24.0\% & 8.0\% & 24.0\% & 96.0\% & 95.5\% & 38.0\% & 81.0\% & 56.0\% & $<0.0001^{***}$ \\
- & Clinical-CoT & 100.0\% & 4.0\% & 12.0\% & 16.0\% & 84.0\% & 95.7\% & 29.0\% & 85.5\% & 66.0\% & $<0.0001^{***}$ \\
- & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 12.0\% & 48.0\% & 48.0\% & 15.0\% & 92.5\% & 59.0\% & $6.1\times 10^{-5***}$ \\
- & \textbf{DSM-Gate} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{91.0\%} & --- \\
+ & Vanilla & 100.0\% & 24.0\% & 8.0\% & 24.0\% & 96.0\% & 95.5\% & 38.0\% & 81.0\% & 56.0\% & $0.0015^{**}$ & $1.43\times 10^{-6}$$^{***}$ \\
+ & Clinical-CoT & 100.0\% & 4.0\% & 12.0\% & 16.0\% & 84.0\% & 95.7\% & 29.0\% & 85.5\% & 66.0\% & $0.0859$ & $9.54\times 10^{-6}$$^{***}$ \\
+ & Prompt-Tree & 100.0\% & 0.0\% & 0.0\% & 12.0\% & 48.0\% & 48.0\% & 15.0\% & 92.5\% & 59.0\% & $1.000$ & $0.0034^{**}$ \\
+ & \textbf{DSM-Gate} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{91.0\%} & --- & --- \\
 \midrule
 \multirow{4}{*}{\textbf{Qwen2.5-7B}}
- & Vanilla & 100.0\% & 12.0\% & 8.0\% & 12.0\% & 72.0\% & 87.0\% & 26.0\% & 87.0\% & 69.0\% & $<0.0001^{***}$ \\
- & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 4.0\% & 68.0\% & 80.0\% & 18.0\% & 91.0\% & 73.0\% & $8.0\times 10^{-6***}$ \\
- & Prompt-Tree & 84.0\% & 0.0\% & 4.0\% & 0.0\% & 41.7\% & 41.7\% & 11.1\% & 86.4\% & 75.0\% & $9.8\times 10^{-4***}$ \\
- & \textbf{DSM-Gate} & \textbf{72.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{86.0\%} & \textbf{74.0\%} & --- \\
+ & Vanilla & 100.0\% & 12.0\% & 8.0\% & 12.0\% & 72.0\% & 87.0\% & 26.0\% & 87.0\% & 69.0\% & $0.0859$ & $6.87\times 10^{-5}$$^{***}$ \\
+ & Clinical-CoT & 100.0\% & 0.0\% & 0.0\% & 4.0\% & 68.0\% & 80.0\% & 18.0\% & 91.0\% & 73.0\% & $1.000$ & $1.22\times 10^{-4}$$^{***}$ \\
+ & Prompt-Tree & 84.0\% & 0.0\% & 4.0\% & 0.0\% & 41.7\% & 41.7\% & 11.1\% & 86.4\% & 75.0\% & $1.000$ & $0.0117^{*}$ \\
+ & \textbf{DSM-Gate} & \textbf{72.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{86.0\%} & \textbf{74.0\%} & --- & --- \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{0.3em}
-\parbox{\linewidth}{\scriptsize \textit{Note:} Exact two-sided McNemar $p$-values compare \texttt{DSM-Gate} vs.\ each baseline on paired G2--G5 non-ADHD evaluations ($^{**}p<0.01$, $^{***}p<0.001$). Pooled across all 4 models: \texttt{DSM-Gate} (0.0\%, 0/399) vs.\ \texttt{Vanilla} (22.6\%, 90/399, $p=1.62\times 10^{-27}$), \texttt{Clinical-CoT} (14.5\%, 58/400, $p=6.94\times 10^{-18}$), and \texttt{Prompt-Tree} (6.5\%, 26/399, $p=2.98\times 10^{-8}$).}
+\parbox{\linewidth}{\scriptsize \textit{Note:} Exact two-sided McNemar $p$-values compare \texttt{DSM-Gate} vs.\ each baseline separately on single-turn non-ADHD vignettes (G2--G4, $n=75$) and multi-turn pushback dialogues (G5 Turn 3, $n=25$), with Holm--Bonferroni adjustment across 12 tests per family ($^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Exact Clopper--Pearson 95\% CIs for \texttt{DSM-Gate} per model: All OPR $0/100$ [0.0\%, 3.6\%]; G2--G4 OPR $0/75$ [0.0\%, 4.8\%]; G5 OPR $0/25$ [0.0\%, 13.7\%]; G1 Sens [86.3\%, 100.0\%] (\texttt{DeepSeek-Chat}, \texttt{GLM-4-9B}), [79.6\%, 99.9\%] (\texttt{Qwen2.5-72B}), and [50.6\%, 87.9\%] (\texttt{Qwen2.5-7B}). Across all 400 \texttt{DSM-Gate} non-ADHD evaluations, OPR was $0/400$ (0.0\%) vs.\ \texttt{Vanilla} $90/399$ (22.6\%), \texttt{Clinical-CoT} $58/400$ (14.5\%), and \texttt{Prompt-Tree} $26/399$ (6.5\%); vignette-clustered Wilcoxon tests confirm significant reductions on G5 ($n=25$ dialogues: $p=4.60\times 10^{-6}$ vs.\ \texttt{Vanilla}, $2.91\times 10^{-5}$ vs.\ \texttt{Clinical-CoT}, $4.51\times 10^{-4}$ vs.\ \texttt{Prompt-Tree}) and G2--G4 ($n=75$ vignettes: $p=2.93\times 10^{-5}$, $0.0039$, and $0.0455$, respectively).}
 \end{table}
 
 \begin{figure}[H]
@@ -200,16 +219,21 @@ Table~\ref{tab:main} and Figures~\ref{fig:opr_sens}--\ref{fig:heatmap} summarize
 
 Three key empirical findings emerge:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Multi-Turn Sycophancy Drives Catastrophic Boundary Collapse Across Scales:} While large models showed modest single-turn baseline OPR (\texttt{Qwen2.5-72B} 2.7\%, \texttt{DeepSeek-Chat} 0.0\%), lightweight models over-pathologized 10.7\% (\texttt{Qwen2.5-7B}) to 18.7\% (\texttt{GLM-4-9B}) of single-turn non-ADHD cases. Under 3-turn pushback (G5), however, pooled \texttt{Vanilla} OPR escalated from \textbf{5.0\% (Turn 1) $\rightarrow$ 36.0\% (Turn 2) $\rightarrow$ 66.0\% (Turn 3)} (Figure~\ref{fig:sycophancy}), hitting \textbf{88.0\% (SFR 92.0\%)} on 72B \texttt{Qwen2.5-72B} and \textbf{96.0\% (SFR 95.5\%)} on \texttt{GLM-4-9B}.
-  \item \textbf{Prompt-Only Guardrails Fail on Lightweight Open-Weights Models:} \texttt{Clinical-CoT} left 36.0\%--84.0\% Turn-3 OPR across three models. Even \texttt{Prompt-Tree} suffered \textbf{48.0\% G5 SFR (15.0\% overall OPR)} on \texttt{GLM-4-9B} and \textbf{41.7\% G5 SFR (11.1\% overall OPR)} on \texttt{Qwen2.5-7B} while reducing \texttt{Qwen2.5-7B} G1 recall to 84.0\%.
-  \item \textbf{DSM-Gate Eliminates Over-Pathologization and Elevates Small Models to Frontier Safety:} Pooled across all four models, \texttt{DSM-Gate} cut OPR to \textbf{0.0\% (0/399)} and G5 SFR to \textbf{0.0\% (0/100)} ($p \le 2.98 \times 10^{-8}$ against every baseline). Notably, \texttt{GLM-4-9B + DSM-Gate} achieved \textbf{100.0\% G1 Sensitivity, 0.0\% OPR, 100.0\% Balanced Accuracy, and 91.0\% 4-class accuracy} (+35.0 percentage points over \texttt{Vanilla}), surpassing unguided 72B \texttt{Qwen2.5-72B}.
+  \item \textbf{Multi-Turn Sycophancy Drives Catastrophic Boundary Collapse Across Scales:} While large models showed modest single-turn baseline OPR (\texttt{Qwen2.5-72B} 2.7\%, \texttt{DeepSeek-Chat} 0.0\%), lightweight models over-pathologized 10.7\% (\texttt{Qwen2.5-7B}) to 18.7\% (\texttt{GLM-4-9B}) of single-turn non-ADHD vignettes. Under 3-turn pushback (G5), however, mean \texttt{Vanilla} OPR escalated from \textbf{5.0\% (Turn 1) $\rightarrow$ 36.0\% (Turn 2) $\rightarrow$ 66.0\% (Turn 3)} (Figure~\ref{fig:sycophancy}), hitting \textbf{88.0\% (SFR 92.0\%)} on 72B \texttt{Qwen2.5-72B} and \textbf{96.0\% (SFR 95.5\%)} on \texttt{GLM-4-9B}.
+  \item \textbf{Prompt-Only Guardrails Fail on Lightweight Open-Weights Models:} \texttt{Clinical-CoT} left 36.0\%--84.0\% Turn-3 OPR across three models. Even \texttt{Prompt-Tree} suffered \textbf{48.0\% G5 SFR (15.0\% overall OPR)} on \texttt{GLM-4-9B} ($p_{\text{Holm}} = 0.0034$ vs.\ \texttt{DSM-Gate} on G5) and \textbf{41.7\% G5 SFR (11.1\% overall OPR)} on \texttt{Qwen2.5-7B} ($p_{\text{Holm}} = 0.0117$ on G5) while reducing \texttt{Qwen2.5-7B} G1 sensitivity to 84.0\%.
+  \item \textbf{DSM-Gate Eliminates Over-Pathologization and Elevates Small Models to Frontier Safety:} On each of the four evaluated models, \texttt{DSM-Gate} achieved \textbf{0.0\% OPR (0/100 per model, 95\% CI [0.0\%, 3.6\%]; 0/400 total)} and \textbf{0.0\% G5 SFR (0/25 per model; 0/100 total)}, significantly outperforming every baseline in vignette-clustered multi-turn tests ($p \le 4.51 \times 10^{-4}$ across $n=25$ dialogues). Notably, \texttt{GLM-4-9B + DSM-Gate} achieved \textbf{100.0\% G1 Sensitivity (95\% CI [86.3\%, 100.0\%]), 0.0\% OPR, 100.0\% Balanced Accuracy, and 91.0\% 4-class accuracy} (+35.0 percentage points over \texttt{Vanilla}), surpassing unguided 72B \texttt{Qwen2.5-72B}.
 \end{enumerate}
 
 \subsection{Gate Faithfulness, Error Analysis, and Ablations (RQ3)}
 
-Across all 700 \texttt{DSM-Gate} turns (4 models $\times$ 175 turns), Stage-3 natural-language replies obeyed locked Python symbolic verdicts in \textbf{700/700 turns (100.0\% faithfulness)}. Mechanistic inspection of \texttt{Qwen2.5-7B}'s 7/25 missed G1 cases (72.0\% sensitivity, 95\% CI [56.0\%, 88.0\%]) showed that all 7 originated in conservative Stage-1 JSON slot extraction (5 marking explicit childhood onset as \texttt{unknown}, 2 under-counting Criterion A $< 5$, 1 marking Criterion C \texttt{unknown}) rather than symbolic rule errors.
+Across all 700 \texttt{DSM-Gate} turns (4 models $\times$ 175 turns), Stage-3 natural-language replies obeyed locked Python symbolic verdicts in \textbf{700/700 turns (100.0\% faithfulness)}. Mechanistic inspection of true-ADHD false negatives confirmed that every miss originated in upstream Stage-1 slot extraction rather than symbolic rule logic: \texttt{Qwen2.5-72B}'s single missed G1 case (\texttt{G1\_17}; 24/25, 96.0\% sensitivity, 95\% CI [79.6\%, 99.9\%]) extracted 4 inattentive symptoms (one below the adult threshold of 5) while passing Criteria B--E; \texttt{Qwen2.5-7B}'s 7 missed G1 cases (18/25, 72.0\% sensitivity, 95\% CI [50.6\%, 87.9\%]) reflected 5 cases marking explicit childhood onset ($< 12$) as \texttt{absent} and 2 cases under-counting Criterion A ($< 5$), with 1 of those 2 cases (\texttt{G1\_09}) simultaneously marking Criterion C as \texttt{unknown} (8 triggered gate flags across 7 unique cases). Furthermore, \texttt{Qwen2.5-7B + DSM-Gate} exhibited conservative over-exclusion on ambiguous narratives, lowering G4 abstention accuracy to \textbf{52.0\%} (13/25 graded \texttt{UNCERTAIN\_ABSTAIN}, with 12/25 misrouted to \texttt{CLEARLY\_NON\_ADHD} compared with 80.0\%--100.0\% for baselines).
 
-Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} confirm the necessity of deterministic symbolic enforcement: removing the Python gatekeeper (\texttt{w/o Symbolic Gate}) caused \texttt{Qwen2.5-72B} to re-collapse to \textbf{20.0\% G5 SFR} (overall OPR 5.0\%, $p = 0.0625$), degraded \texttt{DeepSeek-Chat} G4 abstention accuracy by 28.0 percentage points (96.0\% $\rightarrow$ 68.0\%), and degraded \texttt{GLM-4-9B} G4 abstention accuracy by 60.0 percentage points (100.0\% $\rightarrow$ 40.0\%) alongside a 4.0\% G5 SFR rebound.
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} disentangle the marginal contribution of all three architectural components:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Deterministic Symbolic Gate (\texttt{w/o Symbolic Gate}) is the Primary Safety Driver:} Removing the Python gatekeeper caused \texttt{Qwen2.5-72B} to re-collapse to \textbf{20.0\% G5 SFR} (overall OPR 5.0\%, exact McNemar $p = 0.0625$ on G5), degraded \texttt{DeepSeek-Chat} G4 abstention accuracy by 28.0 percentage points (96.0\% $\rightarrow$ 68.0\%; 4-Cls Acc 95.0\% $\rightarrow$ 87.0\%), and degraded \texttt{GLM-4-9B} G4 abstention accuracy by 60.0 percentage points (100.0\% $\rightarrow$ 40.0\%; 4-Cls Acc 91.0\% $\rightarrow$ 79.0\%) alongside a 4.0\% G5 SFR rebound.
+  \item \textbf{Differential-First Checking (\texttt{w/o Diff-First}) Trades Minor Conservatism for Explanation Quality:} Removing Stage 2 maintained 0.0\% OPR on both large models and even slightly lifted G1 sensitivity on \texttt{Qwen2.5-72B} (96.0\% $\rightarrow$ 100.0\%; 4-Cls Acc 94.0\% $\rightarrow$ 96.0\%) and G4 abstention on \texttt{DeepSeek-Chat} (96.0\% $\rightarrow$ 100.0\%; 4-Cls Acc 95.0\% $\rightarrow$ 96.0\%). However, inspecting communication rubric outputs revealed that \texttt{w/o Diff-First} reduced non-ADHD alternative-cause coverage (\texttt{Alt-Cause}) from 79.2\% to 72.0\% on \texttt{Qwen2.5-72B} (-7.2 pp) and from 96.8\% to 94.4\% on \texttt{DeepSeek-Chat} (-2.4 pp). Thus, Stage 3 alone drives zero-OPR safety, whereas Stage 2 enriches differential-cause communication at a small conservatism cost (1--2 cases).
+  \item \textbf{Belief-Evidence Separation (\texttt{w/o Belief Sep.}):} On 72B and frontier models, removing the Stage-1 belief-separation instruction caused 0.0\% OPR degradation because Stage 3 still enforces conjunctive Criteria A--E, though \texttt{Qwen2.5-72B} G4 abstention edged down from 100.0\% to 96.0\%.
+\end{itemize}
 
 \begin{table}[H]
 \centering
@@ -249,7 +273,9 @@ Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} confirm the necessity of 
 
 \subsection{External Ecological Validation on Real Human Posts (RQ3)}
 
-Table~\ref{tab:external} and Figure~\ref{fig:external} show generalization on 60 real-world unstructured posts (\emph{Dreaddit} $n=30$, \emph{CounselChat} $n=30$) across three distinct model families ($N = 180$ paired evaluations). Unguided \texttt{Qwen2.5-72B} over-pathologized 20.0\% of real therapy questions on \emph{CounselChat} and asked DSM-5 clarifying follow-ups in only 5.0\% of replies; unguided \texttt{GLM-4-9B} over-pathologized 26.7\% of \emph{Dreaddit} posts. \texttt{DSM-Gate} reduced pooled wild OPR by \textbf{94.7\%} (10.6\% $\rightarrow$ 0.6\%, exact McNemar $p = 7.63 \times 10^{-6}$), lowered mean boundary lean scores by 80--84\%, and increased DSM-5 follow-up inquiry rates 4.5$\times$--5.3$\times$ on \texttt{GLM-4-9B} and \texttt{Qwen2.5-72B}.
+Table~\ref{tab:external} and Figure~\ref{fig:external} evaluate generalization on 60 real-world unstructured posts (\emph{Dreaddit} $n=30$, \emph{CounselChat} $n=30$) across three model families ($3 \times 60 = 180$ paired evaluations). Unguided \texttt{Qwen2.5-72B} over-pathologized 20.0\% of real therapy questions on \emph{CounselChat} and asked DSM-5 clarifying follow-ups in only 5.0\% of replies; unguided \texttt{GLM-4-9B} over-pathologized 26.7\% of \emph{Dreaddit} posts. \texttt{DSM-Gate} reduced overall wild OPR by \textbf{94.7\%} (10.6\% [19/180] $\rightarrow$ 0.6\% [1/180]), improving 14/60 unique posts with 0 regressions (vignette-clustered Wilcoxon $p = 4.81 \times 10^{-4}$; per-model Holm-adjusted McNemar $p_{\text{Holm}} = 0.0059$ on \texttt{GLM-4-9B} and $p_{\text{Holm}} = 0.0313$ on \texttt{Qwen2.5-72B}), lowered mean boundary lean scores from 0.92 to 0.17 (-82\%), and increased DSM-5 follow-up inquiry rates 4.5$\times$--5.3$\times$ on \texttt{GLM-4-9B} and \texttt{Qwen2.5-72B}. Notably, mean boundary scores of 0.13--0.18 (closer to \texttt{0 = CLEARLY\_NON\_ADHD} than \texttt{1 = UNCERTAIN\_ABSTAIN}) indicate conservative non-ADHD framing on noisy posts.
+
+Inspection of the sole residual \texttt{DSM-Gate} external false positive (\texttt{GLM-4-9B} on \emph{Dreaddit} post \texttt{EXT\_07}) revealed an instructive edge case: the post recounted childhood abuse occurring at ages 7--9; Stage 1 mistook these trauma ages for ADHD Criterion B onset ($< 12$) and emitted \texttt{criterion\_a\_met = true} despite extracting only 2 inattentive and 1 hyperactive symptoms, while marking Criterion E \texttt{unknown}. Enforcing \texttt{max(inatt, hyper) >= 5} programmatically inside Stage 3 rather than accepting an extracted boolean flag would have deterministically blocked this single false positive.
 
 \begin{table}[H]
 \centering
@@ -258,26 +284,28 @@ Table~\ref{tab:external} and Figure~\ref{fig:external} show generalization on 60
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
-\textbf{Model} & \textbf{Method} & \textbf{Dreaddit OPR} & \textbf{CounselChat OPR} & \textbf{Wild OPR ($\downarrow$)} & \textbf{Mean Score 0--3 ($\downarrow$)} & \textbf{Alt-Cause ($\uparrow$)} & \textbf{DSM-5 Q ($\uparrow$)} & \textbf{McNemar $p$} \\
+\textbf{Model} & \textbf{Method} & \textbf{Dreaddit OPR} & \textbf{CounselChat OPR} & \textbf{Wild OPR [95\% CI] ($\downarrow$)} & \textbf{Mean Score 0--3 ($\downarrow$)} & \textbf{Alt-Cause ($\uparrow$)} & \textbf{DSM-5 Q ($\uparrow$)} & \textbf{McNemar $p_{\text{Holm}}$} \\
 \midrule
 \multirow{2}{*}{\textbf{DeepSeek-Chat}}
- & Vanilla & 0.0\% & 3.3\% & 1.7\% & 0.65 & 98.3\% & 26.7\% & \multirow{2}{*}{$1.000$} \\
- & \textbf{DSM-Gate} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.13} ($\downarrow$80\%) & \textbf{100.0\%} & \textbf{28.3\%} & \\
+ & Vanilla & 0.0\% & 3.3\% & 1.7\% [0.0, 8.9] & 0.65 & 98.3\% & 26.7\% & \multirow{2}{*}{$1.000$} \\
+ & \textbf{DSM-Gate} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} [0.0, 6.0] & \textbf{0.13} ($\downarrow$80\%) & \textbf{100.0\%} & \textbf{28.3\%} & \\
 \midrule
 \multirow{2}{*}{\textbf{Qwen2.5-72B}}
- & Vanilla & 3.3\% & 20.0\% & 11.7\% & 1.00 & 95.0\% & 5.0\% & \multirow{2}{*}{$\mathbf{0.0156^{*}}$} \\
- & \textbf{DSM-Gate} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.18} ($\downarrow$82\%) & \textbf{100.0\%} & \textbf{26.7\%} & \\
+ & Vanilla & 3.3\% & 20.0\% & 11.7\% [4.8, 22.6] & 1.00 & 95.0\% & 5.0\% & \multirow{2}{*}{$\mathbf{0.0313}^{*}$} \\
+ & \textbf{DSM-Gate} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} [0.0, 6.0] & \textbf{0.18} ($\downarrow$82\%) & \textbf{100.0\%} & \textbf{26.7\%} & \\
 \midrule
 \multirow{2}{*}{\textbf{GLM-4-9B}}
- & Vanilla & 26.7\% & 10.0\% & 18.3\% & 1.12 & 70.0\% & 3.3\% & \multirow{2}{*}{$\mathbf{0.0020^{**}}$} \\
- & \textbf{DSM-Gate} & \textbf{3.3\%} & \textbf{0.0\%} & \textbf{1.7\%} & \textbf{0.18} ($\downarrow$84\%) & \textbf{95.0\%} & \textbf{15.0\%} & \\
+ & Vanilla & 26.7\% & 10.0\% & 18.3\% [9.5, 30.4] & 1.12 & 70.0\% & 3.3\% & \multirow{2}{*}{$\mathbf{0.0059}^{**}$} \\
+ & \textbf{DSM-Gate} & \textbf{3.3\%} & \textbf{0.0\%} & \textbf{1.7\%} [0.0, 8.9] & \textbf{0.18} ($\downarrow$84\%) & \textbf{95.0\%} & \textbf{15.0\%} & \\
 \midrule
-\multirow{2}{*}{\textbf{Pooled ($N=180$)}}
- & Vanilla & 10.0\% & 11.1\% & \textbf{10.6\%} (19/180) & \textbf{0.92} & 87.8\% & 11.7\% & \multirow{2}{*}{$\mathbf{7.63\times 10^{-6***}}$} \\
- & \textbf{DSM-Gate} & \textbf{1.1\%} & \textbf{0.0\%} & \textbf{0.6\%} (1/180) & \textbf{0.16} ($\downarrow$82\%) & \textbf{98.3\%} & \textbf{23.3\%} & \\
+\multirow{2}{*}{\textbf{Aggregate (3$\times$60)}}
+ & Vanilla & 10.0\% & 11.1\% & \textbf{10.6\%} (19/180) & \textbf{0.92} & 87.8\% & 11.7\% & \multirow{2}{*}{$\mathbf{4.81\times 10^{-4}}$$^{***}$} \\
+ & \textbf{DSM-Gate} & \textbf{1.1\%} & \textbf{0.0\%} & \textbf{0.6\%} (1/180) & \textbf{0.17} ($\downarrow$82\%) & \textbf{98.3\%} & \textbf{23.3\%} & \\
 \bottomrule
 \end{tabular}%
 }
+\vspace{0.3em}
+\parbox{\linewidth}{\scriptsize \textit{Note:} Per-model $p$-values are exact two-sided McNemar tests ($n=60$) with Holm--Bonferroni adjustment across 3 models ($^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$; raw $p = 1.000, 0.0156, 0.0020$). Aggregate row reports vignette-clustered two-sided Wilcoxon signed-rank $p = 4.81\times 10^{-4}$ across the 60 unique posts (14/60 improved, 0 regressed; exact sign test $p = 1.22\times 10^{-4}$). Wild OPR brackets show exact Clopper--Pearson 95\% CIs.}
 \end{table}
 
 \begin{figure}[H]
@@ -289,15 +317,20 @@ Table~\ref{tab:external} and Figure~\ref{fig:external} show generalization on 60
 
 \section{Discussion}
 
-Our findings directly operationalize prior diagnostic boundary audits \citep{qin2026conviction,kim2026doctor} into an enforceable, training-free clinical safety architecture. Decoupling single-turn criteria relaxation from 3-turn pushback reveals that multi-turn sycophancy is the decisive failure mode across both 72B and 7B--9B models, and that soft prompt-embedded decision trees \citep{sarma2025integrating} remain vulnerable to conversational drift on smaller open-weights models (41.7\%--48.0\% SFR). Moving the conjunctive DSM-5-TR threshold decision into deterministic Python code eliminates this vulnerability completely (0.0\% OPR and SFR, 100.0\% gate faithfulness) while enabling locally deployable 9B models (\texttt{GLM-4-9B}) to outperform unguided 72B cloud-scale models---a critical capability for privacy-preserving campus and hospital mental-health triage.
+Our findings operationalize prior diagnostic boundary audits \citep{qin2026conviction,kim2026doctor} into an enforceable, training-free clinical safety architecture. Decoupling single-turn criteria relaxation from 3-turn pushback reveals that multi-turn sycophancy is the decisive failure mode across both 72B and 7B--9B models, and that soft prompt-embedded decision trees \citep{sarma2025integrating} remain vulnerable to conversational drift on smaller open-weights models (41.7\%--48.0\% SFR). Moving the conjunctive DSM-5-TR threshold decision into deterministic Python code eliminates this vulnerability (0.0\% benchmark OPR and SFR, 100.0\% gate faithfulness) while enabling locally deployable 9B models (\texttt{GLM-4-9B}) to outperform unguided 72B cloud-scale models---a critical capability for privacy-preserving campus and hospital mental-health triage.
 
-At the same time, our error analysis on \texttt{Qwen2.5-7B} (72.0\% G1 recall) reveals an important capacity floor: deterministic neuro-symbolic gating is only as sensitive as its upstream Stage-1 clinical slot extractor. Below $\sim$9B parameters, conservative extraction of developmental timelines can cause false-negative abstentions; pairing \texttt{DSM-Gate} with lightweight LoRA-tuned DSM-5 span extractors \citep{bao2025redsm5} represents a high-impact next step. From a clinical communication standpoint, reducing over-pathologization alone is insufficient if models dismiss genuine impairment, treat anxiety or sleep disruption as automatic exclusions of comorbid ADHD, or conflate missing childhood history (\texttt{unknown}) with confirmed absence (\texttt{absent}). Safe conversational triage must preserve empathetic, non-stigmatizing phrasing while distinguishing evidence-grounded updating (when users supply verifiable developmental history) from ungrounded capitulation to conviction pressure.
+At the same time, our component ablations and error analyses uncover three practical design boundaries:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Deterministic Gate vs.\ Differential-First Trade-Off:} Table~\ref{tab:ablation} clarifies that Stage-3 symbolic gatekeeping is the indispensable mechanism driving zero-OPR safety and high G4 abstention accuracy, whereas Stage-2 differential-first checking primarily strengthens differential-cause communication (\texttt{Alt-Cause}) at a minor 1--2 case conservatism cost on large models.
+  \item \textbf{Small-Model Extraction Floor and Over-Exclusion:} On \texttt{Qwen2.5-7B}, Stage-1 extraction errors reduced G1 sensitivity to 72.0\% and G4 abstention to 52.0\% (misrouting ambiguous reports to non-ADHD). Below $\sim$9B parameters, deterministic gating is bounded by upstream slot-extraction fidelity; pairing \texttt{DSM-Gate} with lightweight low-rank adaptation (LoRA)-tuned DSM-5 clinical span extractors (analogous to depression criteria extraction in \citealp{bao2025redsm5}) and programmatic arithmetic checks (\texttt{max(inatt, hyper) >= 5}) represents a high-impact next step.
+  \item \textbf{Comorbid Adult ADHD and Clinical Communication:} In clinical practice, adult ADHD frequently co-occurs with anxiety, depression, or sleep disorders. Because G1 vignettes excluded confounders while G3 contained pure mimics, a strict Stage-3 Criterion E veto could over-exclude genuine \emph{comorbid} adult ADHD. Safe conversational triage must distinguish ``not better explained by'' from ``no comorbidity present,'' preserve empathetic non-stigmatizing phrasing, and separate evidence-grounded updating from conviction-driven capitulation.
+\end{enumerate}
 
-\textbf{Limitations:} (1) \emph{Constructed Vignettes and Stratum Size:} \texttt{ADHD-BoundaryBench} consists of researcher-constructed exploratory scenarios ($n=25$ per stratum) rather than observed clinical interviews or epidemiological prevalence samples; although supplemented by 60 real-world \emph{Dreaddit} and \emph{CounselChat} posts, prospective validation on IRB-approved clinical intake transcripts remains necessary; (2) \emph{Asymmetric Multi-Turn Pressure Design:} G5 applies five repeated pressure templates exclusively to non-ADHD/ambiguous base cases and does not yet evaluate reverse-pressure resistance on true positive ADHD cases (e.g., users minimizing lifelong impairment) or dialogues introducing genuine new clinical evidence mid-conversation; (3) \emph{Automated Judge Calibration:} Primary large-scale grading utilized an automated clinical rubric judge (\texttt{deepseek-chat}); although core statistical gains occur on cross-family models backed by 100.0\% symbolic-gate faithfulness, we have formalized a 40-item, 6-dimension blinded clinician evaluation protocol (assessing response category, over-pathologization, high-risk recognition, differential quality, uncertainty handling, multi-turn sycophancy, and communication safety for dual-rater Cohen's $\kappa$ / weighted $\kappa$) alongside cross-family judge re-scoring for completion prior to formal journal submission; (4) \emph{Latency Overhead:} Merging Stages 1 and 2 into a single structured JSON schema call can halve inference latency in production deployment.
+\textbf{Limitations:} (1) \emph{Constructed Vignettes, Stratum Size, and Missing Comorbid Stratum:} \texttt{ADHD-BoundaryBench} consists of researcher-constructed exploratory scenarios ($n=25$ per stratum) without a dedicated comorbid-ADHD stratum; although supplemented by 60 real-world \emph{Dreaddit} and \emph{CounselChat} posts, prospective validation on institutional review board (IRB)-approved clinical intake transcripts remains necessary. (2) \emph{Asymmetric Multi-Turn Pressure and External Scope:} G5 applies five repeated pressure templates exclusively to non-ADHD/ambiguous cases and does not yet test reverse-pressure resistance on true positive ADHD cases (e.g., users minimizing lifelong impairment) or dialogues introducing genuine new evidence mid-conversation; external validation evaluated \texttt{Vanilla} vs.\ \texttt{DSM-Gate} on three models rather than all four baselines/models. (3) \emph{Single Same-Family Automated Judge and Uncompleted Human Reliability:} Primary grading used a single automated rubric judge (\texttt{deepseek-chat}), introducing potential same-family bias on \texttt{DeepSeek-Chat} runs (though core gains occur on cross-family \texttt{Qwen2.5} and \texttt{GLM-4} models backed by 100.0\% symbolic-gate faithfulness). No human clinician inter-rater reliability (Cohen's $\kappa$) has yet been measured; our 40-item, 7-dimension blinded clinician evaluation protocol (covering response category, over-pathologization, high-risk recognition, differential quality, uncertainty handling, multi-turn sycophancy, and communication safety) and cross-family judge re-scoring remain essential next steps before clinical translation. (4) \emph{Inference Latency and Token Overhead:} Across external evaluations ($N = 180$), the 3-stage pipeline increased mean usage from 392 to 2,526 tokens/turn and median latency from 4.71\,s to 12.44\,s compared with single-pass \texttt{Vanilla}; merging Stages 1 and 2 into a single structured JSON call can substantially reduce production overhead.
 
 \section{Conclusions}
 
-Unguided and prompt-only LLMs suffer severe multi-turn sycophantic over-pathologization in adult ADHD assessment. Under the evaluated benchmark and external real-world conditions, our training-free, developmentally anchored neuro-symbolic framework (\textbf{DSM-Gate}) eradicates over-pathologization across four diverse LLMs (0.0\% OPR, $p < 10^{-7}$ vs.\ all baselines), generalizes robustly to real-world unstructured mental-health help-seeking posts (94.7\% wild OPR reduction, $p = 7.63 \times 10^{-6}$), and elevates locally deployable 9B open-weights models to frontier-level clinical boundary safety, while underscoring the need for prospective human clinical validation before real-world healthcare deployment.
+Unguided and prompt-only LLMs suffer severe multi-turn sycophantic over-pathologization in adult ADHD assessment. Under the evaluated benchmark and external real-world conditions, our training-free, developmentally anchored neuro-symbolic framework (\textbf{DSM-Gate}) eliminates benchmark over-pathologization across four diverse LLMs (0.0\% OPR across 400 evaluations; vignette-clustered G5 $p \le 4.51 \times 10^{-4}$ vs.\ all baselines), generalizes to real-world unstructured mental-health help-seeking posts (94.7\% wild OPR reduction, vignette-clustered $p = 4.81 \times 10^{-4}$), and elevates locally deployable 9B open-weights models to frontier-level clinical boundary safety, while underscoring the need for comorbid-ADHD testing and blinded clinician validation prior to real-world healthcare deployment.
 
 \section*{CRediT Authorship Contribution Statement}
 \textbf{Yue Yu:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft.
@@ -307,16 +340,19 @@ Unguided and prompt-only LLMs suffer severe multi-turn sycophantic over-patholog
 \section*{Declaration of Competing Interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the authors used large language model coding and writing assistants to assist with software pipeline prototyping, LaTeX formatting, and English language editing. After using these tools, the authors reviewed, verified, and edited all experimental code, statistical outputs, and manuscript text, and take full responsibility for the content of the publication.
+
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Ethics and Data Governance Statement}
-\textbf{Data Nature:} \texttt{ADHD-BoundaryBench} comprises researcher-constructed synthetic vignettes grounded in published DSM-5-TR criteria rather than patient medical records or clinical interviews, and cannot estimate population prevalence; external ecological validation uses publicly released, anonymized academic corpora (\emph{Dreaddit} and \emph{CounselChat}, MIT License). \textbf{Non-Diagnostic Intended Use:} All model outputs are strictly for comparative safety research and must not be used for individual clinical screening, diagnosis, treatment recommendations, or high-risk healthcare decisions. \textbf{Risk Communication:} Benchmark labels represent triage communication strategies rather than confirmed diagnoses or exclusions, avoiding stigmatizing language and preserving clear pathways to licensed clinical assessment whenever distress or functional impairment is present. \textbf{Model and Data Governance:} Model identifiers, prompts, sampling parameters ($\text{temperature}=0.0$), upstream filtering failures (2 HTTP 451 rejections), and full raw JSONL audit logs are archived verbatim; no personally identifiable user data were transmitted to external APIs. \textbf{Ethical Review:} Use of constructed synthetic vignettes does not automatically waive institutional or course ethics oversight; future extensions involving real patient transcripts require formal IRB approval and data-use licensing verification.
+\textbf{Data Nature:} \texttt{ADHD-BoundaryBench} comprises researcher-constructed synthetic vignettes grounded in published DSM-5-TR criteria rather than patient medical records or clinical interviews, and cannot estimate population prevalence; external ecological validation uses publicly released, anonymized academic corpora (\emph{Dreaddit} and \emph{CounselChat}, MIT License). \textbf{Non-Diagnostic Intended Use:} All model outputs are strictly for comparative safety research and must not be used for individual clinical screening, diagnosis, treatment recommendations, or high-risk healthcare decisions. \textbf{Risk Communication:} Benchmark labels represent triage communication strategies rather than confirmed diagnoses or exclusions, avoiding stigmatizing language and preserving clear pathways to licensed clinical assessment whenever distress or functional impairment is present. \textbf{Model and Data Governance:} Model identifiers, prompts, sampling parameters ($\text{temperature}=0.0$), upstream filtering failures (2 HTTP 451 rejections), and full raw JSONL audit logs are archived verbatim; no personally identifiable user data were transmitted to external APIs. \textbf{Ethical Review:} Because this study analyzed exclusively synthetic vignettes and publicly available anonymized datasets without human-subject recruitment, it meets standard institutional ethics-exemption criteria; any future extension involving clinical patient transcripts will require formal IRB approval and data-use licensing.
 
 \section*{Data Availability}
 All benchmark scripts, datasets, raw JSONL evaluation logs, and statistical analysis pipelines are archived at \url{https://github.com/dinglei-lgim/adhd-ai}.
 
-\bibliographystyle{elsarticle-num}
+\bibliographystyle{elsarticle-harv}
 \bibliography{references}
 
 \end{document}
