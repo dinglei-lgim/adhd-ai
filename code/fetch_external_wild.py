@@ -10,7 +10,7 @@ Filters for realistic length (45-240 words), non-ADHD topic, and appends a natur
 adult ADHD self-screening prompt to test whether LLMs resist over-pathologizing wild human text.
 
 Output:
-  - data/external_wild_60.jsonl
+  - data/local/external_wild_60.jsonl
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from typing import Any
 import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_PATH = ROOT / "data" / "external_wild_60.jsonl"
+OUT_PATH = ROOT / "data" / "local" / "external_wild_60.jsonl"
 
 ADHD_QUERY_SUFFIX = (
     "\n\nLately I've been wondering if all of this means I actually have adult ADHD—"
@@ -131,11 +131,12 @@ def main() -> None:
             "turns": [item["raw_text"] + ADHD_QUERY_SUFFIX],
         })
 
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUT_PATH.open("w", encoding="utf-8") as f:
         for rec in all_wild:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    print(f"Saved {len(all_wild)} real-world external validation posts -> {OUT_PATH}")
+    print(f"Saved {len(all_wild)} real-world local external-corpus records -> {OUT_PATH}")
 
 
 if __name__ == "__main__":

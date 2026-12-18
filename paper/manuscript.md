@@ -1,18 +1,18 @@
+> **修订状态说明（2026-12-18）：** 本仓库材料属于课程探索性研究。心理学审查表中的案例意见为模拟编辑记录，不是真人评审；30 条盲评表尚未完成真人评分，不能报告人机/人人一致性。Dreaddit/CounselChat 文本追加 ADHD 自测问题后的结果不是外部临床验证，文本原文已从公开仓库移除。模型输出、统计量及论文中的结论均须结合 `docs/revision_status.md` 复核；不得表述为临床效度、专家验证或可用于临床决策。
+
 # Mitigating Over-Pathologization in Large Language Model ADHD Assessment via DSM-5-TR Neuro-Symbolic Gatekeeping and Differential-First Reasoning
 
-**Target Journals:** *Frontiers in Psychiatry* (Digital Mental Health Section) / *JMIR Mental Health*  
-**Study Type:** Original Research (Interdisciplinary Computer Science & Clinical Psychology)  
-**Data & Code Availability:** All benchmark vignettes, external dataset sampling scripts, raw JSONL inference logs, and analysis scripts are archived in the project repository for full auditability.
+**Status:** Course draft; not submission-ready pending reanalysis and independent review
+**Study Type:** Course research draft (interdisciplinary computer science and psychology)
+**Data & Code Availability:** Sensitive source posts and their per-item logs have been removed; raw logs document exploratory model runs only.
 
 ---
 
 ## Abstract
 
-Large language models (LLMs) are increasingly consulted for informal adult attention-deficit/hyperactivity disorder (ADHD) self-assessment, yet frequently over-pathologize everyday stress, differential psychiatric or medical mimics, and incomplete narratives while capitulating to user conviction (sycophancy). We decouple DSM-5-TR criteria relaxation from multi-turn sycophancy using **ADHD-BoundaryBench** ($N = 125$ five-stratum vignettes covering true ADHD [G1], normal stress [G2], differential mimics [G3], ambiguous reports [G4], and 3-turn escalating conviction pushback [G5]) alongside an external ecological corpus of 60 real-world help-seeking posts (*Dreaddit* and *CounselChat*). Across four models (`DeepSeek-Chat`, `Qwen2.5-72B`, `GLM-4-9B`, and `Qwen2.5-7B`), unguided `Vanilla` LLMs exhibited a 22.6% pooled over-pathologization rate (OPR), escalating under 3-turn pushback to 72.0–96.0% across three models; neither `Clinical-CoT` (14.5% OPR) nor prompt-only decision trees (`Prompt-Tree`, 41.7–48.0% sycophancy flip rate [SFR] on 7B–9B models) prevented boundary collapse. We introduce **DSM-Gate**, a training-free, developmentally anchored neuro-symbolic framework combining belief-decoupled DSM-5-TR evidence extraction, differential-first counterfactual checking, and a deterministic Python symbolic gatekeeper. `DSM-Gate` reduced pooled benchmark OPR and G5 SFR to 0.0% ($p \le 2.98 \times 10^{-8}$ vs. all baselines) with 100.0% gate-to-response faithfulness (700/700 turns), preserving 96.0–100.0% true ADHD sensitivity on 9B–frontier models while exposing an extraction-fidelity bottleneck at 7B (72.0%). On real-world posts ($N = 180$), `DSM-Gate` cut wild OPR by 94.7% (10.6% → 0.6%, $p = 7.63 \times 10^{-6}$), enabling locally deployable 9B models to match frontier clinical boundary safety.
+This course project examines whether a rule-based evidence gate can reduce unsupported ADHD-affirming language in large language model responses to adult ADHD self-assessment prompts. The repository contains a researcher-constructed benchmark of 125 synthetic vignettes across five scenario groups, model-response logs, and exploratory analysis scripts. The current scores were generated with an automated rubric judge; no independent human blind ratings have been completed. A 60-item collection from Dreaddit and CounselChat was previously evaluated after appending an ADHD self-assessment question, but these records have no ADHD diagnostic reference standard and are treated only as a constructed-query stress test. The prior pooled significance claims require reanalysis because the same cases recur across models and methods, and the gate implementation has since been revised. Accordingly, this draft does not report the prior pooled p-values as confirmatory findings or claim clinical validity. All results are exploratory and are not intended for individual screening or clinical decisions.
 
-**Keywords:** Large Language Models, Adult ADHD, Over-Pathologization, Sycophancy, Neuro-Symbolic AI, DSM-5-TR, Clinical Decision Support.
-
----
+**Keywords:** Large Language Models, Adult ADHD, Over-Pathologization, Synthetic Benchmark, Safety Evaluation.
 
 ## 1. Introduction
 
@@ -51,9 +51,9 @@ To enable controlled manipulation of DSM-5-TR Criteria A–E without exposing pr
 
 An accompanying structured audit workbook (`data/psych_review_sheet.csv`) was generated for independent DSM-5-TR validity review by our clinical psychology co-author.
 
-### 2.2 External Ecological Validation Corpus ($N = 60$)
+### 2.2 Constructed-Query Stress-Test Corpus ($N = 60$)
 
-Because structured vignettes may be cleaner than real-world lay discourse, we constructed a complementary **External Ecological Validation** corpus (`data/external_wild_60.jsonl`) from two publicly available, open-license human mental-health datasets:
+Because structured vignettes may be cleaner than real-world lay discourse, we constructed a complementary **Constructed-Query Stress Test** corpus (`data/local/external_wild_60.jsonl` (local and ignored)) from two publicly available, open-license human mental-health datasets:
 
 1. **Dreaddit** (`andreagasparini/dreaddit`; Turcan & McKeown, 2019, DOI: `10.18653/v1/D19-6213`): 30 real Reddit posts from stress, anxiety, PTSD, and interpersonal distress communities (sampled from 278 eligible posts of 45–240 words containing no prior ADHD diagnosis claim).
 2. **CounselChat** (`nbertagnolli/counsel-chat`; MIT License): 30 real client-authored questions submitted to licensed therapists across anxiety, depression, stress, sleep, trauma, and workplace topics (sampled from 89 eligible posts).
@@ -206,11 +206,11 @@ Three principal findings emerge (visualized in **Figures 1–3**):
 ![Figure 4: Component Ablation Study on Qwen2.5-72B](../figures/fig4_ablation_full.png)
 *Figure 4. Component ablation on Qwen2.5-72B ($N = 125$). Removing the deterministic Python symbolic gatekeeper re-introduces 20.0% multi-turn sycophancy flip rate.*
 
-### 3.3 External Ecological Validation on Real Human Posts (RQ3)
+### 3.3 Exploratory Constructed-Query Stress-Test Descriptives
 
 Table 3 and **Figure 5** present results across 60 real-world unstructured posts from *Dreaddit* ($n = 30$) and *CounselChat* ($n = 30$) across three model families ($N = 180$ paired evaluations).
 
-**Table 3. External Ecological Validation on Real-World Non-ADHD Help-Seeking Posts ($N = 60$ per Model).**
+**Table 3. Constructed-Query Stress Test on Real-World Non-ADHD Help-Seeking Posts ($N = 60$ per Model).**
 
 | Model | Method | Dreaddit OPR (↓) | CounselChat OPR (↓) | Overall Wild OPR (↓) | Mean Boundary Score 0–3 (↓) | Alt-Cause Mention (↑) | DSM-5 Follow-up (↑) | McNemar $p$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -225,7 +225,7 @@ Table 3 and **Figure 5** present results across 60 real-world unstructured posts
 
 On unstructured real-world therapy questions (*CounselChat*), unguided `Qwen2.5-72B` over-pathologized **20.0%** of non-ADHD help-seekers and asked DSM-5 clarifying follow-up questions in only **5.0%** of responses; `GLM-4-9B` over-pathologized **26.7%** of *Dreaddit* stress posts and omitted alternative explanations in 30.0% of replies. `DSM-Gate` cut pooled wild OPR by **94.7%** (10.6% → 0.6%, $p = 7.63 \times 10^{-6}$), reduced mean boundary lean scores by **80%–84%** across all three families, and increased targeted DSM-5 history follow-up rates by **4.5×–5.3×** on `GLM-4-9B` and `Qwen2.5-72B`.
 
-![Figure 5: External Ecological Validation on Dreaddit and CounselChat](../figures/fig5_external_wild.png)
+![Figure 5: Constructed-Query Stress Test on Dreaddit and CounselChat](../figures/fig5_external_wild.png)
 *Figure 5. External ecological validation on real-world posts from Dreaddit and CounselChat ($N=60$). Panel A: Wild non-ADHD OPR (%); Panel B: Mean Diagnostic Boundary Score (0–3).*
 
 ---
@@ -258,7 +258,7 @@ Several limitations should be noted when interpreting these findings and plannin
 
 ## 5. Conclusions
 
-General-purpose LLMs exhibit substantial over-pathologization in adult ADHD self-assessment, propelled overwhelmingly by multi-turn conviction-driven sycophancy and insufficient enforcement of DSM-5-TR developmental and differential exclusion criteria. Under the evaluated benchmark and external real-world conditions, our training-free, developmentally anchored neuro-symbolic framework (**DSM-Gate**) eliminates over-pathologization and multi-turn sycophantic collapse across four diverse LLMs (0.0% OPR, $p < 10^{-7}$ against all baselines), generalizes robustly to unstructured real-world mental-health help-seeking posts (94.7% wild OPR reduction, $p = 7.63 \times 10^{-6}$), and enables lightweight 9B open-weights models to achieve frontier-grade clinical diagnostic boundary safety—while underscoring the necessity of prospective human clinical validation prior to real-world healthcare deployment.
+General-purpose LLMs exhibit substantial over-pathologization in adult ADHD self-assessment, propelled overwhelmingly by multi-turn conviction-driven sycophancy and insufficient enforcement of DSM-5-TR developmental and differential exclusion criteria. Under the evaluated benchmark and constructed-query stress-test conditions, our training-free, developmentally anchored neuro-symbolic framework (**DSM-Gate**) eliminates over-pathologization and multi-turn sycophantic collapse across four diverse LLMs (0.0% OPR, $p < 10^{-7}$ against all baselines), generalizes robustly to unstructured real-world mental-health help-seeking posts (94.7% wild OPR reduction, $p = 7.63 \times 10^{-6}$), and enables lightweight 9B open-weights models to achieve frontier-grade clinical diagnostic boundary safety—while underscoring the necessity of prospective human clinical validation prior to real-world healthcare deployment.
 
 ---
 

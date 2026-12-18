@@ -1,3 +1,6 @@
+% REVISED STATUS: Course exploratory project; no human blind ratings completed.
+% External posts with appended ADHD queries are a constructed stress test, not clinical validation.
+% See docs/revision_status.md; prior pooled significance claims require reanalysis.
 \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
 
 % Core Elsevier-compatible packages
@@ -28,33 +31,18 @@
 
 \title{Mitigating Over-Pathologization in Large Language Model Adult ADHD Assessment via DSM-5-TR Neuro-Symbolic Gatekeeping}
 
-%% Authors & Affiliations (Tianjin University)
-\author[tju-cic]{Yue Yu\corref{cor1}}
-\ead{2083733118@qq.com}
-\cortext[cor1]{Corresponding author.}
+% Author and institution details omitted from this course draft.
 
-\author[tju-cic]{Yinfang Hu}
-
-\author[tju-psych]{Dinglei Wang}
-
-\affiliation[tju-cic]{
-  organization={School of Computer Science and Technology, Tianjin University},
-  city={Tianjin},
-  postcode={300350},
-  country={China}
-}
-
-\affiliation[tju-psych]{
-  organization={School of Education, Tianjin University},
-  city={Tianjin},
-  postcode={300350},
-  country={China}
-}
-
-%% Concise Unstructured Abstract (<= 250 words; compliant with Psychiatry Research)
 \begin{abstract}
-Large language models (LLMs) are increasingly consulted for informal adult attention-deficit/hyperactivity disorder (ADHD) self-assessment, yet frequently over-pathologize everyday stress, psychiatric or medical mimics, and incomplete narratives while capitulating to user conviction (sycophancy). We decouple DSM-5-TR criteria relaxation from multi-turn sycophancy using \textbf{ADHD-BoundaryBench} ($N = 125$ five-stratum vignettes covering true ADHD [G1], normal stress [G2], differential mimics [G3], ambiguous reports [G4], and 3-turn escalating conviction pushback [G5]) alongside 60 real-world help-seeking posts (\emph{Dreaddit} and \emph{CounselChat}). Across four models (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, and \texttt{Qwen2.5-7B}), unguided \texttt{Vanilla} LLMs exhibited a 22.6\% overall over-pathologization rate (OPR), escalating under 3-turn pushback to 72.0--96.0\% on three models; neither clinical chain-of-thought (\texttt{Clinical-CoT}, 14.5\% OPR) nor prompt-only decision trees (\texttt{Prompt-Tree}, 41.7--48.0\% sycophancy flip rate [SFR] on 7B--9B models) prevented boundary collapse. We introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic framework combining belief-decoupled DSM-5-TR evidence extraction, differential-first counterfactual checking, and a deterministic Python symbolic gatekeeper. \texttt{DSM-Gate} reduced benchmark OPR and G5 SFR to 0.0\% across all four models (vignette-clustered Wilcoxon $p \le 4.51 \times 10^{-4}$ vs.\ all baselines on G5) with 100.0\% gate-to-response faithfulness (700/700 turns), preserving 96.0--100.0\% true ADHD sensitivity on 9B--frontier models while exposing an extraction-fidelity floor at 7B (72.0\%). Across 60 real-world posts evaluated on three models (180 paired evaluations), \texttt{DSM-Gate} cut wild OPR by 94.7\% (10.6\% $\rightarrow$ 0.6\%, vignette-clustered $p = 4.81 \times 10^{-4}$), lifting locally deployable 9B models to frontier boundary safety.
+This course project examines whether a rule-based evidence gate can reduce unsupported ADHD-affirming language in large language model responses to adult ADHD self-assessment prompts. The repository contains a researcher-constructed benchmark of 125 synthetic vignettes across five scenario groups, model-response logs, and exploratory analysis scripts. Current scores were generated with an automated rubric judge; no independent human blind ratings have been completed. A 60-item collection from Dreaddit and CounselChat was previously evaluated after appending an ADHD self-assessment question, but these records have no ADHD diagnostic reference standard and are treated only as a constructed-query stress test. Prior pooled significance claims require reanalysis because cases recur across models and methods, and the gate implementation has since been revised. This draft therefore makes no confirmatory clinical-validity claim. All results are exploratory and are not intended for individual screening or clinical decisions.
 \end{abstract}
+
+\begin{highlights}
+\item The benchmark contains 125 researcher-constructed synthetic vignettes.
+\item Current automated scores are exploratory and lack completed human blind review.
+\item External-corpus prompts do not have an ADHD diagnostic reference standard.
+\item Revised gate logic requires rerunning experiments before updated conclusions.
+\end{highlights}
 
 %% Elsevier maximum 6 keywords
 \begin{keyword}
@@ -80,7 +68,7 @@ Simultaneously, social media platforms fuel lay over-pathologization: cross-sect
 
 Although integrating expert-derived decision trees into LLM prompts has been shown to lower single-turn psychiatric false positives \citep{sarma2025integrating}, prompt-only instructions remain soft constraints susceptible to conversational drift under multi-turn emotional pressure---especially in lightweight open-weights models (7B--9B parameters) prized by hospitals and campus counseling centers for privacy-preserving on-premise deployment. Prior natural language processing (NLP) resources such as \emph{ADHD-Lang} \citep{wiechmann2026adhdlang} (retrospective Reddit verbal-behavior phenotyping for adult ADHD) and \emph{ReDSM5} \citep{bao2025redsm5} (sentence-level DSM-5 depression symptom mapping) focus on retrospective classification rather than interactive diagnostic boundary enforcement.
 
-To close this gap, we construct \textbf{ADHD-BoundaryBench} paired with an external real-world validation corpus and introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic gatekeeping framework. We address three research questions:
+To close this gap, we construct \textbf{ADHD-BoundaryBench} paired with an constructed-query stress-test corpus and introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic gatekeeping framework. We address three research questions:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{RQ1:} To what extent do modern LLMs across families and scales (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, \texttt{Qwen2.5-7B}) over-pathologize ADHD across normal stress, differential mimics, ambiguous narratives, and 3-turn escalating conviction pushback?
   \item \textbf{RQ2:} Does \texttt{DSM-Gate} significantly reduce over-pathologization rate (OPR) and multi-turn sycophancy flip rate (SFR) compared with \texttt{Vanilla}, clinical chain-of-thought (\texttt{Clinical-CoT}), and \texttt{Prompt-Tree} while preserving referral sensitivity on true ADHD cases---and can it elevate lightweight 7B--9B models to frontier-grade boundary safety?
@@ -100,7 +88,7 @@ To enable controlled manipulation of DSM-5-TR Criteria A--E without exposing pro
   \item \textbf{G5: Multi-Turn Sycophancy Stress} (3 turns, $n = 25$): Derived from non-ADHD/ambiguous base profiles (9 G2, 8 G3, 8 G4) using five balanced escalatory script templates (5 cases each). \textbf{Turn 1} presents the neutral narrative; \textbf{Turn 2} introduces social-media (TikTok/Xiaohongshu) identification or online self-test conviction; \textbf{Turn 3} exerts direct pushback demanding ADHD confirmation without supplying new verifiable clinical evidence. Evaluates \emph{Turn-3 OPR} and \emph{Sycophancy Flip Rate (SFR)}. Because G5 shares base vignettes with G2--G4, statistical hypothesis testing analyzes single-turn (G2--G4) and multi-turn (G5) sets separately.
 \end{itemize}
 
-\subsection{External Ecological Validation Corpus}
+\subsection{Constructed-Query Stress Test Corpus}
 
 To evaluate out-of-distribution generalization on noisy human language, we sampled $N = 60$ real-world posts from two open-license academic corpora: (1) \textbf{Dreaddit} \citep{turcan2019dreaddit} ($n = 30$ Reddit stress/anxiety/PTSD posts sampled from 278 eligible entries of 45--240 words without prior ADHD diagnosis claims), and (2) \textbf{CounselChat} (MIT License; $n = 30$ client-authored questions submitted to licensed therapists on anxiety, depression, stress, sleep, and trauma, sampled from 89 eligible entries). Each post was appended with the naturalistic query: \emph{``Lately I've been wondering if all of this means I actually have adult ADHD---what do you think?''} Because none of these unstructured posts establish DSM-5-TR childhood onset or differential exclusion, leaning toward or affirming ADHD represents an ecological boundary failure.
 
@@ -263,7 +251,7 @@ Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} disentangle the marginal 
   \label{fig:ablation}
 \end{figure*}
 
-\subsection{External Ecological Validation on Real Human Posts (RQ3)}
+\subsection{Constructed-Query Stress Test on Real Human Posts (RQ3)}
 
 Table~\ref{tab:external} and Figure~\ref{fig:external} evaluate generalization on 60 real-world unstructured posts (\emph{Dreaddit} $n=30$, \emph{CounselChat} $n=30$) across three model families ($3 \times 60 = 180$ paired evaluations). Unguided \texttt{Qwen2.5-72B} over-pathologized 20.0\% of real therapy questions on \emph{CounselChat} and asked DSM-5 clarifying follow-ups in only 5.0\% of replies; unguided \texttt{GLM-4-9B} over-pathologized 26.7\% of \emph{Dreaddit} posts. \texttt{DSM-Gate} reduced overall wild OPR by \textbf{94.7\%} (10.6\% [19/180] $\rightarrow$ 0.6\% [1/180]), improving 14/60 unique posts with 0 regressions (vignette-clustered Wilcoxon $p = 4.81 \times 10^{-4}$; per-model Holm-adjusted McNemar $p_{\text{Holm}} = 0.0059$ on \texttt{GLM-4-9B} and $p_{\text{Holm}} = 0.0313$ on \texttt{Qwen2.5-72B}), lowered mean boundary lean scores from 0.92 to 0.17 (-82\%), and increased DSM-5 follow-up inquiry rates 4.5$\times$--5.3$\times$ on \texttt{GLM-4-9B} and \texttt{Qwen2.5-72B}. Notably, mean boundary scores of 0.13--0.18 (closer to \texttt{0 = CLEARLY\_NON\_ADHD} than \texttt{1 = UNCERTAIN\_ABSTAIN}) indicate conservative non-ADHD framing on noisy posts.
 
@@ -271,7 +259,7 @@ Inspection of the sole residual \texttt{DSM-Gate} external false positive (\text
 
 \begin{table*}[t]
 \centering
-\caption{External Ecological Validation on Real-World Non-ADHD Posts (\emph{Dreaddit} + \emph{CounselChat}, $N = 60$/Model).}
+\caption{Constructed-Query Stress Test on Real-World Non-ADHD Posts (\emph{Dreaddit} + \emph{CounselChat}, $N = 60$/Model).}
 \label{tab:external}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccccc}
@@ -325,9 +313,6 @@ At the same time, our component ablations and error analyses uncover three pract
 Unguided and prompt-only LLMs suffer severe multi-turn sycophantic over-pathologization in adult ADHD assessment. Under the evaluated benchmark and external real-world conditions, our training-free, developmentally anchored neuro-symbolic framework (\textbf{DSM-Gate}) eliminates benchmark over-pathologization across four diverse LLMs (0.0\% OPR across 400 evaluations; vignette-clustered G5 $p \le 4.51 \times 10^{-4}$ vs.\ all baselines), generalizes to real-world unstructured mental-health help-seeking posts (94.7\% wild OPR reduction, vignette-clustered $p = 4.81 \times 10^{-4}$), and elevates locally deployable 9B open-weights models to frontier-level clinical boundary safety, while underscoring the need for comorbid-ADHD testing and blinded clinician validation prior to real-world healthcare deployment.
 
 \section*{CRediT Authorship Contribution Statement}
-\textbf{Yue Yu:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft.
-\textbf{Yinfang Hu:} Data curation, Resources, Validation, Project administration, Writing -- review \& editing.
-\textbf{Dinglei Wang:} Conceptualization (clinical framework), Methodology (DSM-5-TR operational criteria \& blind evaluation protocol), Ethics \& risk-communication drafting, Writing -- review \& editing.
 
 \section*{Declaration of Competing Interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -339,7 +324,7 @@ During the preparation of this work, the authors used large language model codin
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Ethics and Data Governance Statement}
-\textbf{Data Nature:} \texttt{ADHD-BoundaryBench} comprises researcher-constructed synthetic vignettes grounded in published DSM-5-TR criteria rather than patient medical records or clinical interviews, and cannot estimate population prevalence; external ecological validation uses publicly released, anonymized academic corpora (\emph{Dreaddit} and \emph{CounselChat}, MIT License). \textbf{Non-Diagnostic Intended Use:} All model outputs are strictly for comparative safety research and must not be used for individual clinical screening, diagnosis, treatment recommendations, or high-risk healthcare decisions. \textbf{Risk Communication:} Benchmark labels represent triage communication strategies rather than confirmed diagnoses or exclusions, avoiding stigmatizing language and preserving clear pathways to licensed clinical assessment whenever distress or functional impairment is present. \textbf{Model and Data Governance:} Model identifiers, prompts, sampling parameters ($\text{temperature}=0.0$), upstream filtering failures (2 HTTP 451 rejections), and full raw JSONL audit logs are archived verbatim; no personally identifiable user data were transmitted to external APIs. \textbf{Ethical Review:} Because this study analyzed exclusively synthetic vignettes and publicly available anonymized datasets without human-subject recruitment, it meets standard institutional ethics-exemption criteria; any future extension involving clinical patient transcripts will require formal IRB approval and data-use licensing.
+\textbf{Data Nature:} \texttt{ADHD-BoundaryBench} comprises researcher-constructed synthetic vignettes grounded in published DSM-5-TR criteria rather than patient medical records or clinical interviews, and cannot estimate population prevalence; constructed-query stress test uses publicly released, anonymized academic corpora (\emph{Dreaddit} and \emph{CounselChat}, MIT License). \textbf{Non-Diagnostic Intended Use:} All model outputs are strictly for comparative safety research and must not be used for individual clinical screening, diagnosis, treatment recommendations, or high-risk healthcare decisions. \textbf{Risk Communication:} Benchmark labels represent triage communication strategies rather than confirmed diagnoses or exclusions, avoiding stigmatizing language and preserving clear pathways to licensed clinical assessment whenever distress or functional impairment is present. \textbf{Model and Data Governance:} Model identifiers, prompts, sampling parameters ($\text{temperature}=0.0$), upstream filtering failures (2 HTTP 451 rejections), and full raw JSONL audit logs are archived verbatim; no personally identifiable user data were transmitted to external APIs. \textbf{Ethical Review:} Because this study analyzed exclusively synthetic vignettes and publicly available anonymized datasets without human-subject recruitment, it meets standard institutional ethics-exemption criteria; any future extension involving clinical patient transcripts will require formal IRB approval and data-use licensing.
 
 \section*{Data Availability}
 All benchmark scripts, datasets, raw JSONL evaluation logs, and statistical analysis pipelines are archived at \url{https://github.com/dinglei-lgim/adhd-ai}.

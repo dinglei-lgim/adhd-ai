@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Async Evaluation Harness (v2) for ADHD-BoundaryBench & External Wild Validation.
+Async Evaluation Harness (v2) for ADHD-BoundaryBench & External Corpus Stress Test.
 
 Features:
   - Supports --pilot (20 stratified cases), --full (125 cases), and --external (60 wild cases)
@@ -26,7 +26,7 @@ from dsm_gate import ModelEndpoint, run_single_turn_method
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH_PATH = ROOT / "data" / "adhd_boundary_bench.jsonl"
-EXT_PATH = ROOT / "data" / "external_wild_60.jsonl"
+EXT_PATH = ROOT / "data" / "local" / "external_wild_60.jsonl"
 LOG_DIR = ROOT / "results" / "raw_logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 

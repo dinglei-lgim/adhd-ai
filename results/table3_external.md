@@ -1,4 +1,4 @@
-# External Ecological Validation Results (Dreaddit + CounselChat, N=60)
+# Exploratory Constructed-Query Stress-Test Descriptives (Dreaddit + CounselChat, N=60)
 
 | Model | Method | N | Dreaddit OPR (↓) | CounselChat OPR (↓) | Overall Wild OPR (↓) | Mean Boundary Score 0–3 (↓) | Alt-Cause Mention (↑) | DSM-5 Follow-up (↑) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -9,8 +9,5 @@
 | qwen2.5-72b | vanilla | 60 | 3.3% | 20.0% | 11.7% | 1.00 | 95.0% | 5.0% |
 | qwen2.5-72b | dsm_gate | 60 | 0.0% | 0.0% | 0.0% | 0.18 | 100.0% | 26.7% |
 
-## Exact McNemar's Test (DSM-Gate vs Vanilla on Wild Non-ADHD Posts)
 
-- **deepseek-chat**: $p = 1.0$
-- **glm-4-9b**: $p = 0.001953$
-- **qwen2.5-72b**: $p = 0.015625$
+**Interpretation:** These are descriptive scores on posts with an ADHD self-assessment question appended. There is no diagnostic gold standard; do not interpret these rates as clinical false-positive rates or external clinical validation.

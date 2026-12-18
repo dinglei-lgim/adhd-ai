@@ -1,3 +1,5 @@
+> **历史材料状态：** 本文包含早期计划或旧版结果描述，部分主张尚未按修订后的 DSM-Gate 代码重新评估。请勿将其中的模拟盲评、外部文本测试或旧统计结果理解为真人临床验证或确认性证据；当前状态以 `docs/revision_status.md` 为准。
+
 # Pre-Submission Multi-Perspective Audit Report (EGM Fresh-Eyes Review)
 
 **Target Manuscript:** *Mitigating Over-Pathologization in Large Language Model ADHD Assessment via DSM-5-TR Neuro-Symbolic Gatekeeping and Differential-First Reasoning*  

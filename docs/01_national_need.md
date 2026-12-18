@@ -1,3 +1,5 @@
+> **历史材料状态：** 本文包含早期计划或旧版结果描述，部分主张尚未按修订后的 DSM-Gate 代码重新评估。请勿将其中的模拟盲评、外部文本测试或旧统计结果理解为真人临床验证或确认性证据；当前状态以 `docs/revision_status.md` 为准。
+
 # 步骤一：国家需求问题（National Strategic Need）
 
 > **课题名称**：减少大语言模型 ADHD 判定中的过度病理化（*Mitigating Over-Pathologization in LLM-Based ADHD Assessment*）  

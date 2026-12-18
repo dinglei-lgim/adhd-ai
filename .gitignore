@@ -25,3 +25,6 @@ paper/*.synctex.gz
 .vscode/
 .idea/
 paper/*.spl
+
+# Locally fetched external mental-health text (do not commit)
+data/local/

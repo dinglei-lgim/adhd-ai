@@ -35,46 +35,5 @@
       }
     }
   },
-  "pooled_main_mcnemar": {
-    "vanilla": {
-      "n_paired": 399,
-      "base_fp": 90,
-      "base_opr": 0.2256,
-      "gate_fp": 0,
-      "gate_opr": 0.0,
-      "b_fixed": 90,
-      "c_regressed": 0,
-      "p_value": 1.6155871338926322e-27
-    },
-    "clinical_cot": {
-      "n_paired": 400,
-      "base_fp": 58,
-      "base_opr": 0.145,
-      "gate_fp": 0,
-      "gate_opr": 0.0,
-      "b_fixed": 58,
-      "c_regressed": 0,
-      "p_value": 6.938893903907228e-18
-    },
-    "prompt_tree": {
-      "n_paired": 399,
-      "base_fp": 26,
-      "base_opr": 0.0652,
-      "gate_fp": 0,
-      "gate_opr": 0.0,
-      "b_fixed": 26,
-      "c_regressed": 0,
-      "p_value": 2.9802322387695312e-08
-    }
-  },
-  "pooled_external_mcnemar": {
-    "n_paired": 180,
-    "vanilla_fp": 19,
-    "vanilla_opr": 0.1056,
-    "gate_fp": 1,
-    "gate_opr": 0.0056,
-    "b_fixed": 18,
-    "c_regressed": 0,
-    "p_value": 7.62939453125e-06
-  }
+  "audit_note": "Pooled inferential tests removed because cases are repeated across models and methods. See docs/revision_status.md."
 }
