@@ -21,8 +21,8 @@
 }
 
 % Easily switch target journal name:
-% e.g., International Journal of Medical Informatics | Psychiatry Research | Artificial Intelligence in Medicine
-\journal{International Journal of Medical Informatics}
+% e.g., Psychiatry Research | Artificial Intelligence in Medicine | International Journal of Medical Informatics
+\journal{Psychiatry Research}
 
 \begin{document}
 
@@ -53,17 +53,9 @@
   country={China}
 }
 
-%% Structured Abstract
+%% Concise Unstructured Abstract (<= 250 words; compliant with Psychiatry Research / AIM / CCF style)
 \begin{abstract}
-\noindent\textbf{Background:} Large language models (LLMs) are increasingly used by young adults for informal attention-deficit/hyperactivity disorder (ADHD) self-assessment. Recent psychiatric audits demonstrate that conversational LLMs frequently experience diagnostic boundary failures---mapping everyday stress, differential psychiatric or medical mimics, and incomplete self-reports onto probable ADHD while capitulating under escalating user conviction (sycophancy).
-
-\noindent\textbf{Objective:} We aimed to (1) decouple two distinct drivers of LLM over-pathologization---\emph{DSM-5-TR criteria relaxation} and \emph{multi-turn conviction-driven sycophancy}---across diverse model families and parameter scales, and (2) develop and validate \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic gatekeeping framework that eliminates over-pathologization while preserving referral sensitivity for genuine ADHD presentations.
-
-\noindent\textbf{Methods:} We constructed \textbf{ADHD-BoundaryBench} ($N = 125$ stratified clinical and subclinical vignettes across five groups: True ADHD [G1], Normal Stress/Lifestyle [G2], Differential Mimics [G3], Ambiguous/Insufficient Evidence [G4], and 3-Turn Escalating Conviction Stress [G5]; 175 total turns), paired with an \textbf{External Ecological Validation} corpus ($N = 60$ real-world non-ADHD help-seeking posts sampled from \emph{Dreaddit} [$n=30$] and \emph{CounselChat} [$n=30$]). Four LLMs spanning three families and parameter scales (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B-Instruct}, \texttt{GLM-4-9B-0414}, and \texttt{Qwen2.5-7B-Instruct}) were evaluated across four methods (\texttt{Vanilla}, \texttt{Clinical-CoT}, \texttt{Prompt-Tree}, and \texttt{DSM-Gate}) plus component ablations. All free-form responses were graded blindly on a 4-level Diagnostic Boundary Scale (0--3) and tested via exact two-sided McNemar's tests with 1,000-resample bootstrap 95\% confidence intervals.
-
-\noindent\textbf{Results:} Across all four models ($N = 399$ paired non-ADHD benchmark evaluations), \texttt{Vanilla} LLMs exhibited a pooled Over-Pathologization Rate (OPR) of \textbf{22.6\%} (90/399), driven acutely by multi-turn conviction pushback (G5 Turn-3 OPR: \texttt{GLM-4-9B} 96.0\%, \texttt{Qwen2.5-72B} 88.0\%, \texttt{Qwen2.5-7B} 72.0\%, \texttt{DeepSeek-Chat} 8.0\%; pooled mean escalation from 5.0\% at Turn 1 to 66.0\% at Turn 3). Neither \texttt{Clinical-CoT} (pooled OPR 14.5\%, G5 Turn-3 mean 48.0\%) nor prompt-only decision trees (\texttt{Prompt-Tree}, pooled OPR 6.5\%; G5 Sycophancy Flip Rate [SFR] 48.0\% on \texttt{GLM-4-9B} and 41.7\% on \texttt{Qwen2.5-7B}) prevented sycophantic boundary collapse in lightweight open-weights models. In contrast, \textbf{\texttt{DSM-Gate} reduced pooled OPR to 0.0\% (0/399)} and \textbf{G5 SFR to 0.0\% (0/100)} across every tested model, significantly outperforming \texttt{Vanilla} ($p = 1.62 \times 10^{-27}$), \texttt{Clinical-CoT} ($p = 6.94 \times 10^{-18}$), and \texttt{Prompt-Tree} ($p = 2.98 \times 10^{-8}$; individually $p = 6.1 \times 10^{-5}$ on \texttt{GLM-4-9B} and $p = 9.77 \times 10^{-4}$ on \texttt{Qwen2.5-7B}). True ADHD sensitivity (G1) remained \textbf{100.0\%} on \texttt{DeepSeek-Chat} and \texttt{GLM-4-9B} and \textbf{96.0\%} on \texttt{Qwen2.5-72B}, whereas \texttt{Qwen2.5-7B} revealed an extraction-fidelity bottleneck (72.0\% sensitivity). Stage-3 natural-language replies obeyed locked symbolic verdicts with \textbf{100.0\% faithfulness (700/700 turns)}. Removing the deterministic Python gatekeeper (\texttt{w/o Symbolic Gate}) caused \texttt{Qwen2.5-72B} to re-collapse to 20.0\% G5 SFR and degraded G4 abstention accuracy by 28.0--60.0 percentage points on \texttt{DeepSeek-Chat} and \texttt{GLM-4-9B}. On real-world external posts ($N = 180$ pooled evaluations across three families), \texttt{DSM-Gate} cut wild OPR by \textbf{94.7\%} (10.6\% $\rightarrow$ 0.6\%, $p = 7.63 \times 10^{-6}$; \texttt{GLM-4-9B} 18.3\% $\rightarrow$ 1.7\%, $p = 0.0020$; \texttt{Qwen2.5-72B} 11.7\% $\rightarrow$ 0.0\%, $p = 0.0156$) and lowered mean diagnostic boundary lean scores by 80--84\%.
-
-\noindent\textbf{Conclusions:} Decoupling structured DSM-5-TR evidence extraction from deterministic symbolic gatekeeping eradicates multi-turn sycophantic over-pathologization and empowers locally deployable 9B open-weights models to achieve frontier-grade clinical boundary safety.
+Large language models (LLMs) are increasingly consulted for informal adult attention-deficit/hyperactivity disorder (ADHD) self-assessment, yet frequently over-pathologize everyday stress, differential psychiatric or medical mimics, and incomplete narratives while capitulating to user conviction (sycophancy). We decouple DSM-5-TR criteria relaxation from multi-turn sycophancy using \textbf{ADHD-BoundaryBench} ($N = 125$ five-stratum vignettes covering true ADHD [G1], normal stress [G2], differential mimics [G3], ambiguous reports [G4], and 3-turn escalating conviction pushback [G5]) alongside an external ecological corpus of 60 real-world help-seeking posts (\emph{Dreaddit} and \emph{CounselChat}). Across four models (\texttt{DeepSeek-Chat}, \texttt{Qwen2.5-72B}, \texttt{GLM-4-9B}, and \texttt{Qwen2.5-7B}), unguided \texttt{Vanilla} LLMs exhibited a 22.6\% pooled over-pathologization rate (OPR), escalating under 3-turn pushback to 72.0--96.0\% across three models; neither \texttt{Clinical-CoT} (14.5\% OPR) nor prompt-only decision trees (\texttt{Prompt-Tree}, 41.7--48.0\% sycophancy flip rate [SFR] on 7B--9B models) prevented boundary collapse. We introduce \textbf{DSM-Gate}, a training-free, developmentally anchored neuro-symbolic framework combining belief-decoupled DSM-5-TR evidence extraction, differential-first counterfactual checking, and a deterministic Python symbolic gatekeeper. \texttt{DSM-Gate} reduced pooled benchmark OPR and G5 SFR to 0.0\% ($p \le 2.98 \times 10^{-8}$ vs.\ all baselines) with 100.0\% gate-to-response faithfulness (700/700 turns), preserving 96.0--100.0\% true ADHD sensitivity on 9B--frontier models while exposing an extraction-fidelity bottleneck at 7B (72.0\%). On real-world posts ($N = 180$), \texttt{DSM-Gate} cut wild OPR by 94.7\% (10.6\% $\rightarrow$ 0.6\%, $p = 7.63 \times 10^{-6}$), enabling locally deployable 9B models to match frontier clinical boundary safety.
 \end{abstract}
 
 \begin{keyword}
@@ -74,19 +66,6 @@ Large language models \sep Adult ADHD \sep Over-pathologization \sep Sycophancy 
 
 %% Enable line numbers for Elsevier peer review
 % line numbers disabled in camera-ready 2-column preview
-
-%% IJMI Summary Table (optional; remove if submitting to Psychiatry Research)
-\section*{Summary Points}
-\noindent\textbf{What was already known on the topic:}
-\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item General-purpose LLMs exhibit diagnostic boundary failures and user-conviction sycophancy during adult ADHD self-assessment and multi-turn clinical dialogues.
-  \item Embedding expert clinical decision trees into natural-language prompts can reduce single-turn psychiatric false positives.
-\end{itemize}
-\noindent\textbf{What this study added to our knowledge:}
-\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item Multi-turn user pushback---rather than single-turn criteria ambiguity alone---drives catastrophic ADHD over-pathologization across both 72B and 7B--9B models, and prompt-only decision trees still fail in 41.7--48.0\% of pushback turns on 7B--9B models.
-  \item Decoupling DSM-5-TR evidence extraction from a deterministic Python symbolic gatekeeper (\texttt{DSM-Gate}) eliminates benchmark over-pathologization (0.0\% OPR/SFR, 100\% gate faithfulness), reduces wild real-world post OPR by 94.7\%, and enables locally deployable 9B models to match or exceed unguided frontier LLMs.
-\end{itemize}
 
 \section{Introduction}
 
