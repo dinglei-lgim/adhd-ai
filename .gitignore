@@ -24,3 +24,4 @@ paper/*.synctex.gz
 .DS_Store
 .vscode/
 .idea/
+paper/*.spl
